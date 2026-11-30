@@ -1,0 +1,12 @@
+export { default as PhoneAndRouterSetupHero } from "./PhoneAndRouterSetupHero";
+export { default as PhoneSetupAnchorBarAndSafetyNotice } from "./PhoneSetupAnchorBarAndSafetyNotice";
+export { default as WhatKindOfSetupSection } from "./WhatKindOfSetupSection";
+export { default as GetReadySafelySection } from "./GetReadySafelySection";
+export { default as WhatEquipmentDoYouHaveSection } from "./WhatEquipmentDoYouHaveSection";
+export { default as ConnectingYourPhoneAndRouterSection } from "./ConnectingYourPhoneAndRouterSection";
+export { default as TestYourPhoneTheRightWaySection } from "./TestYourPhoneTheRightWaySection";
+export { default as TroubleshootingAndRecoverySection } from "./TroubleshootingAndRecoverySection";
+export { default as AssistedAndAccessibleSupportSection } from "./AssistedAndAccessibleSupportSection";
+export { default as PhoneAndRouterSetupFaqSection } from "./PhoneAndRouterSetupFaqSection";
+export { default as PhoneSetupRelatedGuides } from "./PhoneSetupRelatedGuides";
+export { default as PhoneSetupFinalCtaBanner } from "./PhoneSetupFinalCtaBanner";

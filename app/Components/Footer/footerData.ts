@@ -38,7 +38,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
       { name: "Business Broadband Plans", href: "/business-broadband-plans" },
       { name: "Business Full Fibre", href: "/business-full-fibre" },
       { name: "Static IP Options", href: "/business-broadband" },
-      { name: "Multi-site Connectivity", href: "/multi-site-connectivity" },
+      { name: "Multi-site Connectivity", href: "/multi-site-phone-connectivity" },
       { name: "Request a Tailored Quote", href: "/request-a-tailored-quote" },
     ],
   },
@@ -119,7 +119,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     title: "Wi-Fi & Equipment",
     icon: Wifi,
     links: [
-      { name: "Routers & Wi-Fi", href: "/installation-routers" },
+      { name: "Routers & Wi-Fi", href: "/phone-router-setup" },
       { name: "Installation Guides", href: "/installation-guide" },
       { name: "Improve Your Wi-Fi", href: "/change-wi-fi-channel" },
       { name: "Equipment & Returns", href: "/get-help" },

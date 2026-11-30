@@ -240,7 +240,7 @@ export const NAV: NavItem[] = [
         links: [
           { label: "Broadband & business VoIP", href: "/bundles" },
           { label: "Business connectivity & mobile", href: "/bundles" },
-          { label: "Multi-site options", href: "/multi-site-connectivity" },
+          { label: "Multi-site options", href: "/multi-site-phone-connectivity" },
           { label: "Request a bundle quote", href: "/bundles" },
         ],
       },
