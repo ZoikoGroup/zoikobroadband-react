@@ -13,7 +13,7 @@ const FULL_FIBRE_RELATED_PAGES = [
   },
   {
     label: "Compare Plans & Speeds",
-    href: "/compare",
+    href: "/compare-plans",
   },
   {
     label: "Which Speed Do I Need?",
@@ -21,11 +21,11 @@ const FULL_FIBRE_RELATED_PAGES = [
   },
   {
     label: "Installation & Routers",
-    href: "/installation",
+    href: "/installation-routers",
   },
   {
     label: "Switch to Zoiko",
-    href: "/why-zoiko",
+    href: "/switch-to-zoiko",
   },
 ] as const;
 

@@ -229,7 +229,7 @@ export default function CompareBroadbandCheckAvailabilityBanner() {
               Checking availability doesn&apos;t create an order. Prices shown
               before a check are illustrative only.{" "}
               <Link
-                href="/support"
+                href="/get-help"
                 className="underline hover:text-white font-medium"
               >
                 Need help choosing?

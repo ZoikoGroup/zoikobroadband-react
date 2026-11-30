@@ -9,7 +9,7 @@ const SETUP_SWITCHING_CARDS = [
     description:
       "See how FTTP and SOGEA installations work and how to set up your router. Whether a visit is needed depends on your address and order.",
     linkLabel: "Getting set up",
-    linkHref: "/installation",
+    linkHref: "/installation-routers",
   },
   {
     icon: LogOut,
@@ -17,7 +17,7 @@ const SETUP_SWITCHING_CARDS = [
     description:
       "Switching steps depend on your current provider and contract. Check your contract and charges before you commit — and don’t cancel until confirmed.",
     linkLabel: "How switching works",
-    linkHref: "/why-zoiko",
+    linkHref: "/switch-to-zoiko",
   },
   {
     icon: Home,

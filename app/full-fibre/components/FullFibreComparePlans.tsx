@@ -136,7 +136,7 @@ export default function FullFibreComparePlans() {
         {/* Bottom CTA */}
         <div className="flex justify-center">
           <Link
-            href="/compare"
+            href="/compare-plans"
             className="inline-flex items-center justify-center bg-white hover:bg-gray-50 text-[#0E2F52] border border-gray-200 font-bold text-sm px-6 py-3.5 rounded-xl transition-colors shadow-xs group"
           >
             <span>Open full Compare Plans &amp; Speeds</span>

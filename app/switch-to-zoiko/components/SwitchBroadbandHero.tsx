@@ -104,7 +104,7 @@ export default function SwitchBroadbandHero() {
               <User className="w-4 h-4 text-[#F5B82E] shrink-0" />
               <span>Already with Zoiko?</span>
               <Link
-                href="/dashboard"
+                href="/login"
                 className="font-bold text-white underline underline-offset-4 hover:text-[#F5B82E] transition-colors"
               >
                 Manage your service

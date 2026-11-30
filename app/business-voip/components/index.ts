@@ -1,0 +1,11 @@
+export { default as BusinessVoipAndDigitalLinesHero } from "./BusinessVoipAndDigitalLinesHero";
+export { default as VoipAnchorBarAndSafetyNotice } from "./VoipAnchorBarAndSafetyNotice";
+export { default as DigitalCallingInPlainEnglishSection } from "./DigitalCallingInPlainEnglishSection";
+export { default as DifferentRoutesToDigitalVoiceSection } from "./DifferentRoutesToDigitalVoiceSection";
+export { default as UsersNumbersAndLinesSection } from "./UsersNumbersAndLinesSection";
+export { default as ConnectivityQualityAndContinuitySection } from "./ConnectivityQualityAndContinuitySection";
+export { default as EmergencyAndEssentialDevicesSection } from "./EmergencyAndEssentialDevicesSection";
+export { default as GuidedCallingInquirySection } from "./GuidedCallingInquirySection";
+export { default as BusinessVoipAnsweredFaqSection } from "./BusinessVoipAnsweredFaqSection";
+export { default as BusinessVoipRelatedPages } from "./BusinessVoipRelatedPages";
+export { default as BusinessVoipFinalCtaBanner } from "./BusinessVoipFinalCtaBanner";

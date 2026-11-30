@@ -114,10 +114,10 @@ export const NAV: NavItem[] = [
         title: "Phone & voice",
         icon: Phone,
         links: [
-          { label: "Business VoIP / Digital Lines", href: "/digital-lines" },
-          { label: "Cloud phone solutions", href: "/cloud-phone-solutions" },
+          { label: "Business VoIP / Digital Lines", href: "/business-voip" },
+          { label: "Cloud phone solutions", href: "/business-cloud-phone-solutions" },
           { label: "Keep your business number", href: "/keep-your-phone-number" },
-          { label: "Call features & add-ons", href: "/call-features" },
+          { label: "Call features & add-ons", href: "/business-calling-features" },
           { label: "VoIP support", href: "/get-help" },
         ],
       },
@@ -176,7 +176,7 @@ export const NAV: NavItem[] = [
         icon: Briefcase,
         links: [
           { label: "Business VoIP", href: "/digital-lines" },
-          { label: "Cloud phone solutions", href: "/cloud-phone-solutions" },
+          { label: "Cloud phone solutions", href: "/digital-cloud-phone-solutions" },
           { label: "Call features and options", href: "/business-calling-features" },
           { label: "Business number transfer", href: "/digital-lines" },
           { label: "Request a voice quote", href: "/digital-request-a-business-quote" },
@@ -240,7 +240,7 @@ export const NAV: NavItem[] = [
         links: [
           { label: "Broadband & business VoIP", href: "/bundles" },
           { label: "Business connectivity & mobile", href: "/bundles" },
-          { label: "Multi-site options", href: "/multi-site-connectivity" },
+          { label: "Multi-site options", href: "/multi-site-phone-connectivity" },
           { label: "Request a bundle quote", href: "/bundles" },
         ],
       },

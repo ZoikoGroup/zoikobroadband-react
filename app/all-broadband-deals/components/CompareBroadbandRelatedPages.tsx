@@ -9,7 +9,7 @@ const COMPARE_BROADBAND_RELATED_PAGES = [
   },
   {
     label: "All Broadband Deals",
-    href: "/compare",
+    href: "/all-broadband-deals",
   },
   {
     label: "Full Fibre (FTTP)",
@@ -25,7 +25,7 @@ const COMPARE_BROADBAND_RELATED_PAGES = [
   },
   {
     label: "Help & Support",
-    href: "/support",
+    href: "/get-help",
   },
 ] as const;
 
