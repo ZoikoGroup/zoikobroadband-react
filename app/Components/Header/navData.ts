@@ -114,7 +114,7 @@ export const NAV: NavItem[] = [
         title: "Phone & voice",
         icon: Phone,
         links: [
-          { label: "Business VoIP / Digital Lines", href: "/digital-lines" },
+          { label: "Business VoIP / Digital Lines", href: "/business-voip" },
           { label: "Cloud phone solutions", href: "/business-cloud-phone-solutions" },
           { label: "Keep your business number", href: "/keep-your-phone-number" },
           { label: "Call features & add-ons", href: "/business-calling-features" },
