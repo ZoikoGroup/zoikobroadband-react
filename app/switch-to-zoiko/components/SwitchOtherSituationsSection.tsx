@@ -25,7 +25,7 @@ const OTHER_SITUATIONS_CARDS = [
     description:
       "Manage your plan or account, or contact support if you need a hand with a change.",
     linkLabel: "Manage My Account",
-    href: "/dashboard",
+    href: "/login",
   },
   {
     icon: Wifi,

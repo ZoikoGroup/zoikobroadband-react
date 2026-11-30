@@ -9,7 +9,7 @@ const SWITCHING_CARDS = [
     description:
       "Switching steps depend on your current provider and contract. Check your contract and charges first, and don't cancel until it's confirmed.",
     linkLabel: "How switching works",
-    linkHref: "/why-zoiko",
+    linkHref: "/switch-to-zoiko",
   },
   {
     icon: Home,

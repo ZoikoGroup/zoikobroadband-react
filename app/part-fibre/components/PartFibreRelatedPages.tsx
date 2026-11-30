@@ -13,7 +13,7 @@ const PART_FIBRE_RELATED_PAGES = [
   },
   {
     label: "Compare Plans & Speeds",
-    href: "/compare",
+    href: "/compare-plans",
   },
   {
     label: "Which Speed Do I Need?",
@@ -21,7 +21,7 @@ const PART_FIBRE_RELATED_PAGES = [
   },
   {
     label: "Switch to Zoiko",
-    href: "/why-zoiko",
+    href: "/switch-to-zoiko",
   },
   {
     label: "Digital Lines",

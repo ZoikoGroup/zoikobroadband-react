@@ -75,7 +75,7 @@ export default function BroadbandFAQs() {
                 and after you join.
               </p>
               <Link
-                href="/help-centre"
+                href="/get-help"
                 className="inline-flex items-center justify-center bg-[#f59e0b] hover:bg-amber-500 text-[#0E2F52] font-bold text-sm px-5 py-3 rounded-xl transition-colors group"
               >
                 <span>Visit the Help Centre</span>

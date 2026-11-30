@@ -60,14 +60,14 @@ export default function SpeedHero() {
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <a
-              href="#"
+              href="#speed-finder"
               className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#F5B323] px-6 text-sm font-bold text-[#0B2A5B] shadow-[0_4px_12px_rgba(245,179,35,0.35)] transition-colors hover:bg-[#FFC53D]"
             >
               Find my speed
               <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
             </a>
             <a
-              href="#"
+              href="/compare-plans"
               className="inline-flex h-11 items-center justify-center rounded-md border border-white/70 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10"
             >
               Compare plans &amp; speeds

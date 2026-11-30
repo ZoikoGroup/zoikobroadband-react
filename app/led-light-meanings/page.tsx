@@ -97,25 +97,25 @@ const ledStatusData = [
 const troubleshootingCards = [
   {
     title: "Restart Your Hub",
-    icon: "/images/restart.png",
+    icon: "/Images/restart.png",
     description:
       "Have connectivity issues? Try restarting your hub. Wait at least 30 seconds before turning it back on.",
   },
   {
     title: "Check Cable Connections",
-    icon: "/images/cable.png",
+    icon: "/Images/cable.png",
     description:
       "Ensure all cables are securely connected, including the broadband cable and the power lead.",
   },
   {
     title: "Contact Support",
-    icon: "/images/support.png",
+    icon: "/Images/support.png",
     description:
       "If the issue remains unresolved, contact Zoiko Broadband Support for further assistance.",
   },
   {
     title: "Factory Reset",
-    icon: "/images/reset.png",
+    icon: "/Images/reset.png",
     description:
       "If problems persist, perform a factory reset. Press and hold the reset button for 10 seconds.",
   },

@@ -43,7 +43,7 @@ export default function PartFibrePhoneVoice() {
                 </Link>
 
                 <Link
-                  href="/support"
+                  href="/get-help"
                   className="inline-flex items-center justify-center bg-white hover:bg-gray-50 text-[#0E2F52] border border-gray-200 font-bold text-xs px-5 py-3 rounded-xl transition-colors"
                 >
                   Talk to support about phone needs

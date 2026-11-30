@@ -5,15 +5,15 @@ import { ArrowRight } from "lucide-react";
 const RELATED_PAGES = [
   {
     label: "All Broadband Deals",
-    href: "/broadband-deals",
+    href: "/all-broadband-deals",
   },
   {
     label: "Full Fibre (FTTP)",
-    href: "/full-fibre-fttp",
+    href: "/full-fibre",
   },
   {
     label: "Part Fibre (SOGEA)",
-    href: "/part-fibre-sogea",
+    href: "/part-fibre",
   },
   {
     label: "Installation & Routers",
