@@ -47,7 +47,7 @@ export default function BroadbandFAQs() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#0E2F52] font-sans antialiased overflow-x-hidden py-16 px-4 sm:px-6 lg:px-8">
+    <div id="faqs" className="min-h-screen bg-white text-[#0E2F52] font-sans antialiased overflow-x-hidden py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">

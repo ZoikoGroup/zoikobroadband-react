@@ -25,7 +25,7 @@ const READING_PRICE_CARDS = [
 export default function CompareBroadbandReadingThePrice() {
   return (
     <section
-      id="speed-technology"
+      id="reading-the-price"
       className="w-full bg-white text-[#0E2F52] font-sans antialiased overflow-x-hidden py-16 px-4 sm:px-6 lg:px-8"
     >
       <div className="max-w-6xl mx-auto">

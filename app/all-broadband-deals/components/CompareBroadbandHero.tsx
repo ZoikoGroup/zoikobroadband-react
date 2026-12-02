@@ -84,7 +84,7 @@ export default function CompareBroadbandHero() {
               </Link>
 
               <Link
-                href="#how-to-compare"
+                href="#compare-plans"
                 className="inline-flex items-center justify-center bg-transparent hover:bg-white/10 text-white border border-white/30 font-semibold text-sm px-6 py-3.5 rounded-xl transition-colors"
               >
                 <span>How to compare broadband plans</span>
