@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { CheckCircle2, Circle, AlertCircle } from "lucide-react";
 
 const OPTIONS = [
@@ -31,7 +30,7 @@ export default function SpeedFinder() {
   const [selectedOption, setSelectedOption] = useState<number>(0);
 
   return (
-    <div className="min-h-screen bg-[#F5F8FC] text-[#0f172a] font-sans antialiased overflow-x-hidden py-12 px-4 sm:px-6 lg:px-8">
+    <div id="speed-finder" className="min-h-screen bg-[#F5F8FC] text-[#0f172a] font-sans antialiased overflow-x-hidden py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
@@ -113,12 +112,13 @@ export default function SpeedFinder() {
 
             {/* Footer Action */}
             <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-              <Link
-                href="#reset"
+              <button
+                type="button"
+                onClick={() => setSelectedOption(0)}
                 className="text-sm font-semibold text-gray-600 hover:text-[#0f172a]"
               >
                 Reset
-              </Link>
+              </button>
               <button
                 type="button"
                 className="bg-[#0A3A66] text-white font-semibold text-sm px-6 py-3 rounded-xl hover:bg-slate-800 transition-colors inline-flex items-center space-x-2"

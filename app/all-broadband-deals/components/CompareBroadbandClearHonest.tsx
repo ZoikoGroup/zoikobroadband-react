@@ -25,7 +25,7 @@ const CLEAR_HONEST_CARDS = [
 export default function CompareBroadbandClearHonest() {
   return (
     <section
-      id="faqs"
+      id="clear-and-honest"
       className="w-full bg-white text-[#0E2F52] font-sans antialiased overflow-x-hidden py-16 px-4 sm:px-6 lg:px-8"
     >
       <div className="max-w-6xl mx-auto">

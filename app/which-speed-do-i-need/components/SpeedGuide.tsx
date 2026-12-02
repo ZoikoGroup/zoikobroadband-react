@@ -64,7 +64,7 @@ export default function SpeedGuide() {
       </header>
 
       {/* Main Container */}
-      <main className="max-w-6xl mx-auto px-4 py-10 md:py-16">
+      <main id="speed-guide" className="max-w-6xl mx-auto px-4 py-10 md:py-16">
         {/* Notice Banner */}
         <div className="bg-[#fffbeb] border-2 border-[#F0B429] border-l-4 border-l-[#F0B429] rounded-2xl p-5 md:p-6 mb-16 relative flex items-start gap-4 shadow-sm">
           <div className="p-2 bg-[#fde68a] text-[#b45309] rounded-xl shrink-0 mt-0.5">
@@ -121,7 +121,7 @@ export default function SpeedGuide() {
                     {card.description}
                   </p>
                 </div>
-                <div>
+                {/* <div>
                   <Link
                     href={card.href}
                     className="inline-flex items-center text-sm font-semibold text-[#0f172a] hover:text-blue-600 group"
@@ -131,7 +131,7 @@ export default function SpeedGuide() {
                       →
                     </span>
                   </Link>
-                </div>
+                </div> */}
               </div>
             );
           })}

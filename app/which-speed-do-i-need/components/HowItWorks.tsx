@@ -3,18 +3,24 @@ import { ArrowDownToLine, ArrowUpFromLine, Clock } from "lucide-react";
 
 const CARDS_DATA = [
   {
+    id: "download-matters",
+    relatedId: "headroom-overlap",
     icon: ArrowDownToLine,
     title: "Download speed",
     description:
       "Affects how quickly your devices receive data, including streaming and downloads. More simultaneous users usually means more download demand.",
   },
   {
+    id: "upload-stability",
+    relatedId: undefined,
     icon: ArrowUpFromLine,
     title: "Upload speed",
     description:
       "Affects sending large files, cloud backups and the quality of some video calls. Some connections are asymmetric, with a lower upload than download.",
   },
   {
+    id: "latency-reliability",
+    relatedId: undefined,
     icon: Clock,
     title: "Latency",
     description:
@@ -24,7 +30,7 @@ const CARDS_DATA = [
 
 export default function HowItWorks() {
   return (
-    <div className="min-h-screen bg-white text-[#0f172a] font-sans antialiased overflow-x-hidden py-16 px-4 sm:px-6 lg:px-8">
+    <div id="how-it-works" className="min-h-screen bg-white text-[#0f172a] font-sans antialiased overflow-x-hidden py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
@@ -51,6 +57,7 @@ export default function HowItWorks() {
             return (
               <div
                 key={index}
+                id={card.id}
                 className="bg-white border border-gray-200/80 rounded-3xl p-8 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow"
               >
                 <div>
@@ -60,7 +67,7 @@ export default function HowItWorks() {
                   <h3 className="font-bold text-lg text-[#0f172a] mb-3">
                     {card.title}
                   </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
+                  <p id={card.relatedId} className="text-sm text-gray-600 leading-relaxed">
                     {card.description}
                   </p>
                 </div>

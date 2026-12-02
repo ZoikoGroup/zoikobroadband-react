@@ -91,7 +91,7 @@ export default function CheckAvailabilityBanner() {
   };
 
   return (
-    <section className="w-full bg-white font-sans antialiased overflow-x-hidden py-12 px-4 sm:px-6 lg:px-8">
+    <section id="availability" className="w-full bg-white font-sans antialiased overflow-x-hidden py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         <div className="relative rounded-3xl bg-[#0A3A66] overflow-hidden shadow-lg grid grid-cols-1 lg:grid-cols-12 min-h-[380px]">
           {/* Left Content Column */}

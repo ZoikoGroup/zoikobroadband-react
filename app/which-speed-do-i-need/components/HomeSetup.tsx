@@ -96,7 +96,7 @@ export default function HomeSetup() {
 
               <div className="relative z-10">
                 <Link
-                  href="#troubleshooting"
+                  href="/change-wi-fi-channel"
                   className="inline-flex items-center text-sm font-semibold text-[#f59e0b] hover:underline group"
                 >
                   <span>Visit broadband troubleshooting</span>
