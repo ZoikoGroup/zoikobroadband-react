@@ -4,25 +4,25 @@ const SERVICE_STEPS = [
   {
     step: "01",
     title: "Installation & Onboarding",
-    href: "#installation-onboarding",
+    href: "/installation-onboarding",
     active: false,
   },
   {
     step: "02",
     title: "Business Support & SLAs",
-    href: "#business-support-slas",
+    href: "/business-support",
     active: false,
   },
   {
     step: "03",
     title: "Cyber Security & Protection",
-    href: "#cyber-security-protection",
+    href: "/cyber-security",
     active: false,
   },
   {
     step: "04",
     title: "Managed Services",
-    href: "#managed-services",
+    href: "/managed-services",
     active: false,
   },
   {

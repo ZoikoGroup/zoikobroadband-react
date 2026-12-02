@@ -1,13 +1,88 @@
 "use client";
 
 import React, { useState } from "react";
-import { Activity, MapPin, Check } from "lucide-react";
+import { Activity, MapPin, Check, Loader2, CheckCircle2 } from "lucide-react";
+import type { FormattedAddress } from "@/app/context/CartContext";
 
-export default function BusinessFibreHero() {
+interface BusinessFibreHeroProps {
+  onAddressSelect?: (address: FormattedAddress | null) => void;
+  onAddressesFound?: (addresses: FormattedAddress[]) => void;
+}
+
+export default function BusinessFibreHero({
+  onAddressSelect,
+  onAddressesFound,
+}: BusinessFibreHeroProps) {
   const [postcode, setPostcode] = useState("");
+  const [addresses, setAddresses] = useState<FormattedAddress[]>([]);
+  const [selectedAddress, setSelectedAddress] =
+    useState<FormattedAddress | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSelectAddress = (address: FormattedAddress | null) => {
+    setSelectedAddress(address);
+    onAddressSelect?.(address);
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    const trimmedPostcode = postcode.trim().toUpperCase();
+
+    if (!trimmedPostcode) {
+      setError("Please enter your business postcode.");
+      return;
+    }
+
+    setLoading(true);
+    setError("");
+    setAddresses([]);
+    handleSelectAddress(null);
+
+    try {
+      const response = await fetch("/api/BritishTelecom/search-address", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          postcode: trimmedPostcode,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(
+          data.message || "Unable to find addresses for this postcode.",
+        );
+      }
+
+      if (!data.addresses || data.addresses.length === 0) {
+        setError("No addresses found. Please check your postcode.");
+        onAddressesFound?.([]);
+        return;
+      }
+
+      setAddresses(data.addresses);
+      onAddressesFound?.(data.addresses);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handlePostcodeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setPostcode(e.target.value);
+    setAddresses([]);
+    handleSelectAddress(null);
+    setError("");
   };
 
   return (
@@ -50,8 +125,9 @@ export default function BusinessFibreHero() {
                   id="business-postcode"
                   type="text"
                   value={postcode}
-                  onChange={(e) => setPostcode(e.target.value)}
-                  className="w-full h-[46px] px-4 rounded-[8px] border border-[#CBD5E1] text-[#0B2241] text-[15px] focus:outline-none focus:border-[#1D63DC] focus:ring-2 focus:ring-[#1D63DC]/20 transition-all"
+                  onChange={handlePostcodeChange}
+                  placeholder="e.g. SW1A 1AA"
+                  className="w-full h-[46px] px-4 rounded-[8px] border border-[#CBD5E1] text-[#0B2241] placeholder:text-[#94A3B8] text-[15px] focus:outline-none focus:border-[#1D63DC] focus:ring-2 focus:ring-[#1D63DC]/20 transition-all"
                 />
 
                 <p className="text-[#64748B] text-[12px] mt-2 mb-4">
@@ -60,10 +136,108 @@ export default function BusinessFibreHero() {
 
                 <button
                   type="submit"
-                  className="w-full h-[48px] bg-[#FFC119] hover:bg-[#F5B60A] active:scale-[0.99] text-[#0B2241] text-[14.5px] font-bold rounded-[8px] transition-all cursor-pointer"
+                  disabled={loading || !postcode.trim()}
+                  className="w-full h-[48px] bg-[#FFC119] hover:bg-[#F5B60A] disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.99] text-[#0B2241] text-[14.5px] font-bold rounded-[8px] transition-all cursor-pointer inline-flex items-center justify-center"
                 >
-                  Check Availability
+                  {loading ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Checking availability...
+                    </>
+                  ) : (
+                    "Check Availability"
+                  )}
                 </button>
+
+                {/* Error Message */}
+                {error && (
+                  <p className="text-sm text-red-600 mt-3.5" role="alert">
+                    {error}
+                  </p>
+                )}
+
+                {/* Address Results */}
+                {addresses.length > 0 && (
+                  <div className="mt-4 pt-4 border-t border-slate-100">
+                    <p className="text-[13px] font-bold text-[#0B2241] mb-2.5">
+                      Select your address
+                    </p>
+
+                    <div className="max-h-56 overflow-y-auto rounded-[10px] border border-[#E2E8F0] divide-y divide-slate-100">
+                      {addresses.map((address, index) => {
+                        const isSelected =
+                          selectedAddress?.id === address.id &&
+                          selectedAddress?.uprn === address.uprn;
+
+                        return (
+                          <button
+                            key={
+                              address.id ||
+                              address.uprn ||
+                              `${address.display}-${index}`
+                            }
+                            type="button"
+                            onClick={() => handleSelectAddress(address)}
+                            className={`w-full flex items-start gap-2.5 p-3 text-left transition-colors cursor-pointer ${
+                              isSelected ? "bg-[#EFF6FF]" : "hover:bg-slate-50"
+                            }`}
+                          >
+                            <MapPin className="w-4 h-4 text-[#0B2241] shrink-0 mt-0.5" />
+
+                            <div className="flex-1 min-w-0">
+                              <p className="text-[13px] font-semibold text-[#0B2241]">
+                                {address.display}
+                              </p>
+
+                              <p className="text-[11.5px] text-[#64748B] mt-0.5">
+                                {[address.city, address.postcode]
+                                  .filter(Boolean)
+                                  .join(", ")}
+                              </p>
+
+                              {address.qualifier && (
+                                <p className="text-[11px] text-[#94A3B8] mt-0.5">
+                                  {address.qualifier}
+                                </p>
+                              )}
+                            </div>
+
+                            {isSelected && (
+                              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Selected Address */}
+                {selectedAddress && (
+                  <div className="mt-4 rounded-[10px] border border-emerald-200 bg-emerald-50/80 p-3.5">
+                    <div className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+
+                      <div className="flex-1 min-w-0">
+                        <p className="text-[11px] font-bold uppercase tracking-wide text-emerald-800 mb-0.5">
+                          Selected address
+                        </p>
+
+                        <p className="text-[13px] font-semibold text-[#0B2241]">
+                          {selectedAddress.display}
+                        </p>
+
+                        <button
+                          type="button"
+                          onClick={() => handleSelectAddress(null)}
+                          className="text-[12px] font-semibold text-[#1D63DC] hover:underline mt-1.5 cursor-pointer"
+                        >
+                          Change address
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </form>
 
               {/* Secondary CTA Link */}

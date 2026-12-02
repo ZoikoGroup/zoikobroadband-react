@@ -149,12 +149,11 @@ export default function CloudQuoteBreakdown() {
                   </div>
 
                   <div className="mt-3">
-                    <a
-                      href={item.href}
+                    <span
                       className="inline-flex items-center rounded-[5px] bg-[#EBF3FA] px-2.5 py-1 text-[10.5px] font-semibold text-[#1D5B96] transition-colors hover:bg-[#DCEAF7]"
                     >
                       {item.pillLabel}
-                    </a>
+                    </span>
                   </div>
                 </div>
               ))}

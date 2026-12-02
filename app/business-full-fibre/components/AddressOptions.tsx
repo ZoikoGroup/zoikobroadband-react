@@ -200,7 +200,7 @@ export default function AddressOptions() {
                   className={`mt-2 w-full h-[44px] rounded-[8px] text-[13.5px] font-bold inline-flex items-center justify-center transition-colors ${
                     plan.buttonVariant === "amber"
                       ? "bg-[#FFC119] hover:bg-[#F5B60A] text-[#0B2241]"
-                      : "bg-[#0B2241] hover:bg-[#143563] text-[#0B2241]/0 select-none"
+                      : "bg-[#0B2241] hover:bg-[#143563] text-white select-none"
                   }`}
                   aria-label={`Check availability for ${plan.name}`}
                 >

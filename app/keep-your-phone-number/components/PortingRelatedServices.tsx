@@ -20,7 +20,7 @@ const RELATED_SERVICES: readonly RelatedServiceCard[] = [
     title: "Home Digital Phone",
     status: "active",
     actionLabel: "Explore",
-    href: "#home-digital-phone",
+    href: "/home-digital-phone",
     imageSrc: "/Images/onb/14.png",
     imageAlt:
       "Dual-antenna wireless router with a person working in the background",
@@ -31,7 +31,7 @@ const RELATED_SERVICES: readonly RelatedServiceCard[] = [
     title: "Business VoIP",
     status: "active",
     actionLabel: "Explore",
-    href: "#business-voip",
+    href: "/business-voip",
     imageSrc: "/Images/onb/13.png",
     imageAlt: "Business advisor speaking on the phone at a desk in an office",
     imagePositionClass: "object-[50%_20%]",

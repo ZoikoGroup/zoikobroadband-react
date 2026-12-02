@@ -153,7 +153,7 @@ const speedTestGuide = [
 
       {
         title: "Wireless Test Result",
-        icon: "/Images/Wired-Wireless-speed/wireless1.png",
+        icon: "/Images/Wired-Wireless-speed/Wireless1.png",
         border: "blue",
         description:
           "Usually lower than the wired result. The difference shows how much speed is lost over Wi-Fi.",

@@ -109,7 +109,7 @@ export default function ManagedServicesScope() {
           <h1 className="mt-3 text-4xl font-black leading-[1.05] tracking-[-0.025em] text-[#08172e] sm:text-5xl lg:text-[56px]">
             <span className="block">Know what is</span>
             <span className="block">managed, and who</span>
-            <span className="mt-1 inline-block">
+            <span className="mt-6 inline-block">
               <span className="bg-[#ffc400] px-1.5 py-0.5 text-[#08172e]">
                 is responsible.
               </span>
