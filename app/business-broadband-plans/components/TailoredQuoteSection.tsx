@@ -28,7 +28,7 @@ export default function TailoredQuoteSection() {
   };
 
   return (
-    <section className="w-full bg-[#0B2240] py-16 px-6 sm:px-10 md:px-14 text-white">
+    <section id="tailored-quote" className="w-full bg-[#0B2240] py-16 px-6 sm:px-10 md:px-14 text-white">
       <div className="mx-auto max-w-[1060px] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Left Column: Text Info */}
         <div className="lg:col-span-5 pt-2">

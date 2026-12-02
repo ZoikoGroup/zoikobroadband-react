@@ -183,7 +183,7 @@ export default function BusinessProfileSelector() {
                 aria-pressed={isSelected}
                 className={`group text-left rounded-[14px] bg-white px-5 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D63DC] min-h-[208px] flex flex-col ${
                   profile.isCenteredVertically
-                    ? "justify-center py-6"
+                    ? "justify-start pt-5 pb-6"
                     : "justify-start pt-5 pb-6"
                 } ${
                   isSelected

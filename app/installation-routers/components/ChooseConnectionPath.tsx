@@ -25,7 +25,7 @@ const CONNECTION_PATHS = [
     description:
       "Fibre runs to the premises where it's provisioned. Uses an ONT indoors, connected to your router.",
     actionLabel: "See FTTP installation",
-    href: "#fttp-installation",
+    href: "/full-fibre",
     footnote: "Steps may vary by property.",
   },
   {
@@ -34,7 +34,7 @@ const CONNECTION_PATHS = [
     description:
       "Uses your local access line and socket. Not an analogue voice product — a traditional landline isn't included by default.",
     actionLabel: "See SOGEA installation",
-    href: "#sogea-installation",
+    href: "/part-fibre",
     footnote: "Socket and setup may vary.",
   },
   {
@@ -72,7 +72,7 @@ export default function ChooseConnectionPath() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <main id = "choose-your-path" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         {/* Notice Banner */}
         <div className="relative bg-[#FFFBEB]/60 border border-[#F0B429] border-l-4 border-l-[#F0B429] rounded-2xl p-5 sm:p-6 mb-16 flex items-start gap-4 overflow-hidden">
           <div className="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center shrink-0 mt-0.5">

@@ -192,7 +192,7 @@ export default function PortingHelpForTrickyMoments({
           {TRICKY_MOMENT_CARDS.map((card) => (
             <a
               key={card.id}
-              href={card.href}
+              href="#check-my-transfer-path"
               onClick={() => onSelectMoment?.(card.id)}
               className="group bg-[#F4F7FA] hover:bg-[#F8FAFC] rounded-[16px] border border-[#E2E8F0] hover:border-[#CBD5E1] overflow-hidden shadow-[0_6px_18px_rgba(11,34,65,0.04)] transition-all flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1963DD] focus-visible:ring-offset-2"
             >
@@ -258,7 +258,7 @@ export default function PortingHelpForTrickyMoments({
 
             <div>
               <a
-                href={contactHref}
+                href="/contact-us"
                 onClick={() => onContactTeam?.()}
                 className="inline-flex items-center justify-center gap-2 px-4.5 h-[38px] rounded-[8px] bg-[#FFC119] hover:bg-[#F5B60A] text-[#0B2241] text-[12px] font-extrabold transition-colors shadow-[0_3px_10px_rgba(255,193,25,0.25)]"
               >

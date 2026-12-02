@@ -119,12 +119,11 @@ export default function CloudDevices() {
                 </div>
 
                 <div className="mt-4">
-                  <a
-                    href={card.href}
+                  <span
                     className="inline-flex items-center rounded-[5px] bg-[#EBF3FA] px-2.5 py-1 text-[10.5px] font-semibold text-[#1D5B96] transition-colors hover:bg-[#DCEAF7]"
                   >
                     {card.pillLabel}
-                  </a>
+                  </span>
                 </div>
               </div>
             </article>

@@ -39,7 +39,7 @@ const PORTING_SITUATIONS: readonly PortingSituationOption[] = [
     checkSummary:
       "That the switch process applies to your line, and that your order and consent are separate.",
     actionLabel: "Check my transfer path",
-    actionHref: "#transfer-eligibility-check",
+    actionHref: "#check-my-transfer-path",
     imageSrc: "/Images/onb/14.png",
     imageAlt:
       "Wireless router in the foreground with two colleagues discussing over a laptop in the background",

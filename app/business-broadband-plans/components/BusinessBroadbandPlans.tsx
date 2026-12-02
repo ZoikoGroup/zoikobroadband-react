@@ -228,7 +228,7 @@ function PlanCard({ plan }: { plan: Plan }) {
         className={`mt-4 inline-flex h-12 items-center justify-center rounded-xl text-base font-semibold transition ${
           plan.featured
             ? "bg-[#ffc61a] text-[#0c2444] hover:bg-[#ffd23d]"
-            : "bg-[#0c2444] text-[#0c2444] hover:bg-[#12335e] hover:text-white"
+            : "bg-[#0c2444] text-white hover:bg-[#12335e] hover:text-white"
         }`}
       >
         {ctaLabel}
