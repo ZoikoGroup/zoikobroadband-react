@@ -1,0 +1,12 @@
+export { default as ConnectedHomeBundleHero } from "./ConnectedHomeBundleHero";
+export { default as ConnectedHomeBundleSubNavAndNoticeSection } from "./ConnectedHomeBundleSubNavAndNoticeSection";
+export { default as ThreePartsToAConnectedHomeSection } from "./ThreePartsToAConnectedHomeSection";
+export { default as OptionsCheckAvailabilitySection } from "./OptionsCheckAvailabilitySection";
+export { default as HelpUsSizeYourCoverageSection } from "./HelpUsSizeYourCoverageSection";
+export { default as WiFiCoverageOptionsSection } from "./WiFiCoverageOptionsSection";
+export { default as OptionalConnectedDevicesSection } from "./OptionalConnectedDevicesSection";
+export { default as HowPricingWorksSection } from "./HowPricingWorksSection";
+export { default as FromCheckToConnectedHomeSection } from "./FromCheckToConnectedHomeSection";
+export { default as ConnectedHomeBundleAnsweredSection } from "./ConnectedHomeBundleAnsweredSection";
+export { default as ConnectedHomeRelatedPagesSection } from "./ConnectedHomeRelatedPagesSection";
+export { default as ConnectedHomeBundleCtaSection } from "./ConnectedHomeBundleCtaSection";
