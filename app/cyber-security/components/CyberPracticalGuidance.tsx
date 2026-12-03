@@ -36,7 +36,7 @@ const GUIDANCE_STEPS = [
 
 export default function CyberPracticalGuidance() {
   return (
-    <section className="w-full bg-[#DCF6EA] py-16 md:py-20 font-sans antialiased">
+    <section id="practical-guidance" className="w-full bg-[#DCF6EA] py-16 md:py-20 font-sans antialiased">
       <div className="max-w-[1300px] mx-auto px-6 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Column: Heading & Numbered Guidance Steps */}

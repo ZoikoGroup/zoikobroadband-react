@@ -7,12 +7,12 @@ interface RelatedPageLink {
 }
 
 const relatedPages: RelatedPageLink[] = [
-  { title: "Business VoIP", href: "/business-voip" },
+  { title: "Business VoIP", href: "/digital-lines" },
   { title: "Cloud Phone Solutions", href: "/cloud-phone-solutions" },
-  { title: "Call Features & Add-ons", href: "/call-features-and-addons" },
+  { title: "Call Features & Add-ons", href: "/business-calling-features" },
   { title: "Switch to Zoiko", href: "/switch-to-zoiko" },
   { title: "Moving Home", href: "/moving-home" },
-  { title: "Emergency Calling Guide", href: "/emergency-calling-guide" },
+  { title: "Emergency Calling Guide", href: "/emergency-calling-guidance" },
 ];
 
 export default function RelatedPagesSection() {

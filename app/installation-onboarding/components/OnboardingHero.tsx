@@ -49,7 +49,7 @@ export default function OnboardingHero() {
             {/* CTA Buttons Row */}
             <div className="flex flex-wrap items-center gap-3.5">
               <a
-                href="#"
+                href="#installation-steps"
                 className="inline-flex items-center justify-center gap-2 px-6 h-[44px] rounded-[8px] bg-[#FFC119] hover:bg-[#F5B60A] text-[#0B2241] text-[13.5px] font-bold transition-colors"
               >
                 <span>Review installation steps</span>
@@ -60,7 +60,7 @@ export default function OnboardingHero() {
               </a>
 
               <a
-                href="#"
+                href="/check-availability"
                 className="inline-flex items-center justify-center px-6 h-[44px] rounded-[8px] bg-transparent hover:bg-white/5 border border-white/35 text-white text-[13.5px] font-bold transition-colors"
               >
                 Check business availability

@@ -15,7 +15,7 @@ const SUPPORT_MORE_SERVICES: readonly SupportMoreServiceCard[] = [
   {
     id: "installation-and-onboarding",
     title: "Installation & Onboarding",
-    href: "#installation-and-onboarding",
+    href: "/installation-onboarding",
     imageSrc: "/Images/onb/14.png",
     imageAlt:
       "Dual-antenna wireless router in a workspace with a person working in the background",
@@ -23,7 +23,7 @@ const SUPPORT_MORE_SERVICES: readonly SupportMoreServiceCard[] = [
   {
     id: "cyber-security-and-protection",
     title: "Cyber Security & Protection",
-    href: "#cyber-security-and-protection",
+    href: "/cyber-security",
     imageSrc: "/Images/onb/7.png",
     imageAlt:
       "Laptop, tablet, smartphone and wireless headphones displaying vibrant screen graphics",
@@ -31,7 +31,7 @@ const SUPPORT_MORE_SERVICES: readonly SupportMoreServiceCard[] = [
   {
     id: "managed-services",
     title: "Managed Services",
-    href: "#managed-services",
+    href: "/managed-services",
     imageSrc: "/Images/mng/1.png",
     imageAlt:
       "Three colleagues collaborating closely over a laptop in an office",
@@ -39,7 +39,7 @@ const SUPPORT_MORE_SERVICES: readonly SupportMoreServiceCard[] = [
   {
     id: "request-a-tailored-quote",
     title: "Request a Tailored Quote",
-    href: "#request-a-scope-review",
+    href: "/request-a-tailored-quote",
     imageSrc: "/Images/onb/13.png",
     imageAlt: "Team member speaking on the phone at a desk in a busy office",
   },

@@ -31,15 +31,15 @@ export default function WhatIsSogea() {
 
             <div className="flex flex-wrap items-center gap-3.5">
               <a
-                href="#"
+                href="/business-full-fibre"
                 aria-label="Business Full Fibre (FTTP)"
-                className="inline-flex items-center justify-center px-6 h-[44px] bg-[#0B2241] hover:bg-[#143563] text-[#0B2241]/0 select-none text-[13.5px] font-bold rounded-[8px] transition-colors"
+                className="inline-flex items-center justify-center px-6 h-[44px] bg-[#0B2241] hover:bg-[#143563] text-white select-none text-[13.5px] font-bold rounded-[8px] transition-colors"
               >
                 Business Full Fibre (FTTP)
               </a>
 
               <a
-                href="#"
+                href="/business-broadband-plans"
                 className="inline-flex items-center justify-center px-6 h-[44px] bg-white hover:bg-[#F8FAFC] text-[#0B2241] text-[13.5px] font-bold rounded-[8px] border border-[#0B2241] transition-colors"
               >
                 Business Broadband Plans

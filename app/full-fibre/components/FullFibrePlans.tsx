@@ -201,7 +201,7 @@ export default function FullFibrePlans() {
 
                   {/* View Plan Details CTA */}
                   <Link
-                    href="/full-fibre"
+                    href="/login"
                     className="w-full block text-center bg-white hover:bg-gray-50 text-[#0E2F52] border border-gray-200 font-bold text-xs py-3.5 rounded-xl transition-colors"
                   >
                     View plan details

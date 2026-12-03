@@ -80,15 +80,15 @@ export default function CheckPhoneLine() {
         {/* Action Links */}
         <div className="flex flex-wrap items-center gap-3.5">
           <a
-            href="#"
+            href="/keep-your-phone-number"
             aria-label="Keep Your Number"
-            className="inline-flex items-center justify-center px-6 h-[44px] rounded-[8px] bg-[#0B2241] hover:bg-[#143563] text-[#0B2241]/0 select-none text-[13.5px] font-bold transition-colors"
+            className="inline-flex items-center justify-center px-6 h-[44px] rounded-[8px] bg-[#0B2241] hover:bg-[#143563] text-white select-none text-[13.5px] font-bold transition-colors"
           >
             Keep Your Number
           </a>
 
           <a
-            href="#"
+            href="/business-voip"
             className="inline-flex items-center justify-center px-6 h-[44px] rounded-[8px] bg-[#FF885B] hover:bg-[#F47B4E] border border-[#0B2241] text-[#0B2241] text-[13.5px] font-bold transition-colors"
           >
             Business VoIP / Digital Lines

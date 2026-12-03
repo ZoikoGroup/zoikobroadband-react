@@ -364,7 +364,7 @@ export default function CheckTransferPathWizard() {
               </button>
             ) : (
               <a
-                href="/contact"
+                href="/contact-us"
                 className="inline-flex items-center gap-2 rounded-lg bg-[#0D2B52] px-5 py-2.5 text-[12.5px] font-bold text-white transition-colors hover:bg-[#143B6E]"
               >
                 <span>Discuss with our team</span>

@@ -48,7 +48,7 @@ const ISSUES: readonly IssueOption[] = [
     noteLabel: "We won't pretend:",
     noteText: "that one restart fixes every fault.",
     ctaLabel: "Check service status",
-    ctaHref: "/status",
+    ctaHref: "#service-status",
   },
   {
     id: "slow-connection",
@@ -62,7 +62,7 @@ const ISSUES: readonly IssueOption[] = [
     noteLabel: "Worth noting:",
     noteText: "peak-hour congestion and internal hardware behave differently.",
     ctaLabel: "Run a support check",
-    ctaHref: "/support/diagnostics",
+    ctaHref: "#safe-checks",
   },
   {
     id: "phones-not-working",
@@ -76,7 +76,7 @@ const ISSUES: readonly IssueOption[] = [
     noteLabel: "Keep in mind:",
     noteText: "critical safety or alarm lines need clear continuity checks.",
     ctaLabel: "Report voice issue",
-    ctaHref: "/support/voice",
+    ctaHref: "#ways-to-reach-us",
   },
   {
     id: "check-case",
@@ -90,7 +90,7 @@ const ISSUES: readonly IssueOption[] = [
     noteLabel: "Faster updates:",
     noteText: "referencing your ticket ID avoids starting from scratch.",
     ctaLabel: "Look up a ticket",
-    ctaHref: "/support/tickets",
+    ctaHref: "#your-cases",
   },
   {
     id: "service-levels",
@@ -104,7 +104,7 @@ const ISSUES: readonly IssueOption[] = [
     noteLabel: "Contract clarity:",
     noteText: "response commitments depend on your specific plan and terms.",
     ctaLabel: "View SLA commitments",
-    ctaHref: "/support/slas",
+    ctaHref: "#service-levels-explained",
   },
   {
     id: "make-complaint",
@@ -118,7 +118,7 @@ const ISSUES: readonly IssueOption[] = [
     noteLabel: "Straight talk:",
     noteText: "if we missed the mark, you deserve a direct path to resolution.",
     ctaLabel: "Submit a complaint",
-    ctaHref: "/support/complaints",
+    ctaHref: "#escalation-complaints-adr",
   },
 ] as const;
 
@@ -126,31 +126,31 @@ const TABS = [
   {
     n: "01",
     label: "Installation & Onboarding",
-    href: "/business/installation",
+    href: "/installation-onboarding",
     active: false,
   },
   {
     n: "02",
     label: "Business Support & SLAs",
-    href: "/business/support",
+    href: "/business-support",
     active: true,
   },
   {
     n: "03",
     label: "Cyber Security & Protection",
-    href: "/business/security",
+    href: "/cyber-security",
     active: false,
   },
   {
     n: "04",
     label: "Managed Services",
-    href: "/business/managed-services",
+    href: "/managed-services",
     active: false,
   },
   {
     n: "05",
     label: "Request a Tailored Quote",
-    href: "/contact",
+    href: "/request-a-tailored-quote",
     active: false,
   },
 ] as const;
@@ -205,7 +205,7 @@ export default function BusinessSupportSLAs() {
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
-                href="/support/report"
+                href="#report-a-fault"
                 className="inline-flex items-center gap-2 rounded-[6px] bg-[#ffc400] px-5 py-3 text-sm font-bold text-[#06182c] shadow-[0_6px_18px_rgba(255,196,0,0.28)] transition hover:bg-[#f5bc00]"
               >
                 <span>Report a service issue</span>
@@ -216,7 +216,7 @@ export default function BusinessSupportSLAs() {
               </Link>
 
               <Link
-                href="/support/options"
+                href="#ways-to-reach-us"
                 className="inline-flex items-center justify-center rounded-[6px] border border-white/35 bg-white/[0.04] px-5 py-3 text-sm font-bold text-white transition hover:border-white/60 hover:bg-white/[0.09]"
               >
                 Explore support options

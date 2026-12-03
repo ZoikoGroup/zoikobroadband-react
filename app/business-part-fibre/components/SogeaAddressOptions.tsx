@@ -116,9 +116,9 @@ export default function SogeaAddressOptions() {
           </div>
 
           <a
-            href="#"
+            href="#sogea-business-postcode"
             aria-label="Check Availability"
-            className="inline-flex items-center justify-center bg-[#0B2241] hover:bg-[#143563] text-[#0B2241]/0 select-none text-[12.5px] font-bold px-6 h-[38px] rounded-[7px] transition-colors shrink-0 self-start lg:self-auto"
+            className="inline-flex items-center justify-center bg-[#0B2241] hover:bg-[#143563] text-white select-none text-[12.5px] font-bold px-6 h-[38px] rounded-[7px] transition-colors shrink-0 self-start lg:self-auto"
           >
             Check Availability
           </a>
@@ -197,12 +197,12 @@ export default function SogeaAddressOptions() {
 
                 {/* Action Button */}
                 <a
-                  href="#"
+                  href="#sogea-business-postcode"
                   aria-label={`Check availability for ${plan.name}`}
                   className={`mt-2 w-full h-[44px] rounded-[8px] text-[13.5px] font-bold inline-flex items-center justify-center transition-colors ${
                     plan.buttonVariant === "amber"
                       ? "bg-[#FFC119] hover:bg-[#F5B60A] text-[#0B2241]"
-                      : "bg-[#0B2241] hover:bg-[#143563] text-[#0B2241]/0 select-none"
+                      : "bg-[#0B2241] hover:bg-[#143563] text-white select-none"
                   }`}
                 >
                   Check availability
@@ -237,7 +237,7 @@ export default function SogeaAddressOptions() {
             </div>
 
             <a
-              href="#"
+              href="/contact-us"
               className="w-full h-[44px] rounded-[8px] border border-[#0B2241] bg-white hover:bg-[#F8FAFC] text-[#0B2241] text-[13.5px] font-bold inline-flex items-center justify-center transition-colors"
             >
               Speak to a Business Specialist

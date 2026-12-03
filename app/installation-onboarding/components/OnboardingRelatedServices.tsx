@@ -15,7 +15,7 @@ const RELATED_SERVICES: readonly RelatedServiceCard[] = [
   {
     id: "business-broadband-plans",
     title: "Business broadband plans",
-    href: "#business-broadband-plans",
+    href: "/business-broadband-plans",
     imageSrc: "/Images/onb/14.png",
     imageAlt:
       "Dual-antenna wireless router on desk with person working in background",
@@ -23,14 +23,14 @@ const RELATED_SERVICES: readonly RelatedServiceCard[] = [
   {
     id: "business-phone-voice",
     title: "Business phone & voice",
-    href: "#business-phone-voice",
+    href: "/digital-lines",
     imageSrc: "/Images/onb/15.png",
     imageAlt: "Modern business desk phone with backlit screen",
   },
   {
     id: "business-support-slas",
     title: "Business Support & SLAs",
-    href: "#business-support-slas",
+    href: "/business-support",
     imageSrc: "/Images/onb/16.png",
     imageAlt:
       "Overhead view of wooden desk with coffee, glasses, laptop and small plant",
@@ -38,7 +38,7 @@ const RELATED_SERVICES: readonly RelatedServiceCard[] = [
   {
     id: "multi-site-connectivity",
     title: "Multi-site connectivity",
-    href: "#multi-site-connectivity",
+    href: "/multi-site-connectivity",
     imageSrc: "/Images/onb/17.png",
     imageAlt: "City skyline with bridge and glass tower at dusk",
   },
