@@ -19,49 +19,49 @@ const INSTALLATION_STAGES = [
     badge: "typical",
     title: "Order check",
     description: "We confirm your order, address and service.",
-    mapTargetId: "stage-1",
+    mapTargetId: "installation-steps",
   },
   {
     step: 2,
     badge: "typical",
     title: "Site readiness",
     description: "Contact, access, power and safe equipment location.",
-    mapTargetId: "stage-2",
+    mapTargetId: "site-readiness",
   },
   {
     step: 3,
     badge: "may-be-needed",
     title: "Permission & survey",
     description: "Landlord approval or a survey, if needed.",
-    mapTargetId: "stage-3",
+    mapTargetId: "before-the-visit",
   },
   {
     step: 4,
     badge: "may-be-needed",
     title: "Appointment",
     description: "A visit, only once it's confirmed.",
-    mapTargetId: "stage-4",
+    mapTargetId: "before-the-visit",
   },
   {
     step: 5,
     badge: "typical",
     title: "Installation",
     description: "Equipment and cabling, where needed.",
-    mapTargetId: "stage-5",
+    mapTargetId: "equipment",
   },
   {
     step: 6,
     badge: "typical",
     title: "Activation",
     description: "Network switch-on and testing.",
-    mapTargetId: "stage-6",
+    mapTargetId: "activation-and-handover",
   },
   {
     step: 7,
     badge: "typical",
     title: "Handover",
     description: "Your service details and support path.",
-    mapTargetId: "stage-7",
+    mapTargetId: "activation-and-handover",
   },
 ] as const satisfies readonly InstallationStage[];
 
@@ -149,7 +149,7 @@ export default function OnboardingInstallationSteps({
                   onClick={() => onSelectStage?.(stage.step)}
                   className="inline-flex items-center gap-1 text-[#FFC119] hover:text-[#FFD35A] text-[11.5px] font-bold leading-none transition-colors"
                 >
-                  <span>See on map</span>
+                  <span>See details</span>
                   <ArrowUpRight
                     className="w-3.5 h-3.5 stroke-[2.2]"
                     aria-hidden="true"

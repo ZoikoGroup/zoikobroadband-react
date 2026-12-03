@@ -14,7 +14,7 @@ export default function CyberSecurityConsultationForm() {
   };
 
   return (
-    <section className="w-full bg-[#061A33] py-16 md:py-20 font-sans antialiased">
+    <section id="cyber-consultation" className="w-full bg-[#061A33] py-16 md:py-20 font-sans antialiased">
       <div className="max-w-[1300px] mx-auto px-6 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Heading, Copy & Image */}
@@ -136,7 +136,7 @@ export default function CyberSecurityConsultationForm() {
               <p className="text-[#64748B] text-[11.5px] leading-[1.5] mb-4">
                 Do not include passwords, logs or technical details of any
                 weakness. See our{" "}
-                <a href="#" className="underline hover:text-[#0B2241]">
+                <a href="/privacy-notice" className="underline hover:text-[#0B2241]">
                   privacy notice
                 </a>
                 . Marketing opt-in is never pre-ticked.

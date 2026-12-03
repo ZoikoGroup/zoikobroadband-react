@@ -105,7 +105,7 @@ export default function KeepYourPhoneNumberHero() {
           {/* Primary & Secondary Action Buttons */}
           <div className="mt-7 flex flex-wrap items-center gap-3.5">
             <Link
-              href="#check-transfer-path"
+              href="#check-my-path"
               className="inline-flex items-center gap-2 rounded-lg bg-[#F6C431] px-5 py-3 text-[12.5px] font-bold text-[#0F1E33] shadow-[0_8px_22px_rgba(246,196,49,0.28)] transition-colors hover:bg-[#e7b524]"
             >
               <span>Check my transfer path</span>
@@ -113,7 +113,7 @@ export default function KeepYourPhoneNumberHero() {
             </Link>
 
             <Link
-              href="/contact"
+              href="/contact-us"
               className="inline-flex items-center justify-center rounded-lg border border-white/25 bg-[#122640]/55 px-5 py-3 text-[12.5px] font-semibold text-white transition-colors hover:border-white/45 hover:bg-white/10"
             >
               Speak to our team

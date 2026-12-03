@@ -80,7 +80,7 @@ const PROTECTION_CATEGORIES = [
 
 export default function CyberProtectionOptions() {
   return (
-    <section className="w-full bg-[#1963DD] py-16 md:py-20 font-sans antialiased">
+    <section id="protection-options" className="w-full bg-[#1963DD] py-16 md:py-20 font-sans antialiased">
       <div className="max-w-[1300px] mx-auto px-6 md:px-10">
         {/* Section Header */}
         <div className="mb-10 md:mb-11">
@@ -133,9 +133,9 @@ export default function CyberProtectionOptions() {
             </div>
 
             <a
-              href="#"
+              href="#cyber-consultation"
               aria-label="Discuss Your Business Security"
-              className="w-full py-2.5 px-4 rounded-[8px] bg-[#0B2241] hover:bg-[#143563] text-[#0B2241]/0 select-none text-[13px] font-bold leading-[1.3] text-center inline-flex items-center justify-center transition-colors"
+              className="w-full py-2.5 px-4 rounded-[8px] bg-[#0B2241] hover:bg-[#143563] text-white select-none text-[13px] font-bold leading-[1.3] text-center inline-flex items-center justify-center transition-colors"
             >
               Discuss Your
               <br />

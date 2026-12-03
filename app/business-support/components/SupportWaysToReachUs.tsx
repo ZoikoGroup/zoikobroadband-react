@@ -156,6 +156,7 @@ export default function SupportWaysToReachUs({
           {channels.map((channel) => (
             <a
               key={channel.id}
+              id={channel.id === "phone" ? "phone-support" : channel.id}
               href={channel.href}
               onClick={() => onSelectChannel?.(channel.id)}
               className="group bg-white rounded-[18px] border border-[#E2E8F0] hover:border-[#CBD5E1] overflow-hidden shadow-[0_6px_20px_rgba(11,34,65,0.04)] hover:shadow-[0_10px_24px_rgba(11,34,65,0.08)] transition-all flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1963DD] focus-visible:ring-offset-2"
