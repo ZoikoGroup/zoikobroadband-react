@@ -165,7 +165,7 @@ export const NAV: NavItem[] = [
         icon: House,
         links: [
           { label: "Home digital phone", href: "/home-digital-phone" },
-          { label: "Broadband and phone bundles", href: "/bundles" },
+          { label: "Broadband and phone bundles", href: "/broadband-mobile" },
           { label: "Keep your home number", href: "/digital-keep-your-number" },
           { label: "Equipment and setup", href: "/setup-installation" },
           { label: "Home phone FAQs", href: "/get-help" },
@@ -228,9 +228,9 @@ export const NAV: NavItem[] = [
         icon: House,
         links: [
           { label: "Broadband & digital phone", href: "/bundles" },
-          { label: "Broadband & mobile", href: "/bundles" },
+          { label: "Broadband & mobile", href: "/broadband-mobile" },
           { label: "Connected home", href: "/bundles" },
-          { label: "Compare eligible bundles", href: "/bundles" },
+          { label: "Compare eligible bundles", href: "/compare-home-bundles" },
           { label: "Home bundle terms", href: "/terms-conditions" },
         ],
       },

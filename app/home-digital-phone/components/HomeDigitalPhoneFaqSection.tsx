@@ -104,7 +104,7 @@ export default function HomeDigitalPhoneFaqSection() {
             {/* Visual Card */}
             <div className="relative w-full h-56 sm:h-64 rounded-3xl overflow-hidden border border-gray-200/80 shadow-xs bg-[#081A2E]">
               <Image
-                src="/Images/home/2.png"
+                src="/Images/home/3.png"
                 alt="Hand touching a smartphone projecting a glowing digital network hub"
                 fill
                 className="object-cover object-center"
