@@ -60,9 +60,9 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     icon: Layers,
     links: [
       { name: "Home Bundles", href: "/bundles" },
-      { name: "Business Bundles", href: "/bundles" },
-      { name: "Broadband & Mobile", href: "/bundles" },
-      { name: "Compare Bundle Savings", href: "/bundles" },
+      { name: "Business Bundles", href: "/compare-business-bundles" },
+      { name: "Broadband & Mobile", href: "/broadband-mobile" },
+      { name: "Compare Bundle Savings", href: "/compare-home-bundles" },
       { name: "Bundle Terms & Eligibility", href: "/terms-conditions" },
     ],
   },

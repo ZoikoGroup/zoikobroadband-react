@@ -1,40 +1,90 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Loader2, MapPin, CheckCircle2 } from "lucide-react";
+import type { FormattedAddress } from "@/app/context/CartContext";
 
-const SAMPLE_ADDRESSES = [
-  "10 Downing Street, London",
-  "22 Victoria Street, London",
-  "45 King Street, Manchester",
-] as const;
+interface CheckHomeDigitalPhoneCtaBannerProps {
+  onAddressSelect?: (address: FormattedAddress | null) => void;
+  onAddressesFound?: (addresses: FormattedAddress[]) => void;
+}
 
-export default function CheckHomeDigitalPhoneCtaBanner() {
+export default function CheckHomeDigitalPhoneCtaBanner({
+  onAddressSelect,
+  onAddressesFound,
+}: CheckHomeDigitalPhoneCtaBannerProps) {
   const [postcode, setPostcode] = useState("");
-  const [statusText, setStatusText] = useState<string | null>(null);
-  const [resolvedAddresses, setResolvedAddresses] = useState<string[]>([]);
+  const [addresses, setAddresses] = useState<FormattedAddress[]>([]);
+  const [selectedAddress, setSelectedAddress] =
+    useState<FormattedAddress | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSelectAddress = (address: FormattedAddress | null) => {
+    setSelectedAddress(address);
+    onAddressSelect?.(address);
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const cleaned = postcode.trim().toUpperCase();
 
-    if (!cleaned) {
-      setResolvedAddresses([]);
-      setStatusText(
+    const trimmedPostcode = postcode.trim().toUpperCase();
+
+    if (!trimmedPostcode) {
+      setError(
         "Enter a UK postcode (for example, SW1A 1AA) to check Home Digital Phone options at your address.",
       );
       return;
     }
 
-    const candidates = SAMPLE_ADDRESSES.map(
-      (street, idx) =>
-        `${street}, ${idx === 0 ? cleaned : `${cleaned.slice(0, 4)} ${idx + 1}AA`}`,
-    );
+    setLoading(true);
+    setError("");
+    setAddresses([]);
+    handleSelectAddress(null);
 
-    setResolvedAddresses(candidates);
-    setStatusText(
-      `Showing sample address matches for ${cleaned}. Checking availability does not create an order — exact VAT-inclusive pricing is confirmed per address.`,
-    );
+    try {
+      const response = await fetch("/api/BritishTelecom/search-address", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          postcode: trimmedPostcode,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(
+          data.message || "Unable to find addresses for this postcode.",
+        );
+      }
+
+      if (!data.addresses || data.addresses.length === 0) {
+        setError("No addresses found. Please check your postcode.");
+        onAddressesFound?.([]);
+        return;
+      }
+
+      setAddresses(data.addresses);
+      onAddressesFound?.(data.addresses);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handlePostcodeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setPostcode(e.target.value);
+    setAddresses([]);
+    handleSelectAddress(null);
+    setError("");
   };
 
   return (
@@ -92,7 +142,7 @@ export default function CheckHomeDigitalPhoneCtaBanner() {
                 id="cta-postcode-input"
                 type="text"
                 value={postcode}
-                onChange={(e) => setPostcode(e.target.value)}
+                onChange={handlePostcodeChange}
                 placeholder="e.g. SW1A 1AA"
                 autoComplete="postal-code"
                 className="flex-1 bg-white text-[#0E2F52] placeholder:text-gray-400 text-xs sm:text-sm px-4 py-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F5B82E] shadow-xs"
@@ -100,30 +150,122 @@ export default function CheckHomeDigitalPhoneCtaBanner() {
 
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 bg-[#F5B82E] hover:bg-amber-400 text-[#0E2F52] font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition-colors shadow-sm cursor-pointer shrink-0 group"
+                disabled={loading || !postcode.trim()}
+                className="inline-flex items-center justify-center gap-2 bg-[#F5B82E] hover:bg-amber-400 disabled:opacity-60 disabled:cursor-not-allowed text-[#0E2F52] font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition-colors shadow-sm cursor-pointer shrink-0 group"
               >
-                <span>Check Availability</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                {loading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Searching...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Check Availability</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </>
+                )}
               </button>
             </form>
 
-            {/* Dynamic Lookup Feedback */}
-            {statusText && (
+            {/* Error Message */}
+            {error && (
+              <div
+                role="alert"
+                className="max-w-lg mx-auto mb-5 rounded-xl border border-red-400/40 bg-red-950/60 px-4 py-3 text-left text-xs sm:text-sm text-red-200"
+              >
+                {error}
+              </div>
+            )}
+
+            {/* Address Results */}
+            {addresses.length > 0 && (
+              <div className="max-w-lg mx-auto mb-5 bg-white text-[#0E2F52] rounded-2xl p-4 text-left shadow-md">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#0E2F52] mb-2.5">
+                  Select your address
+                </p>
+
+                <div className="max-h-56 overflow-y-auto rounded-xl border border-gray-200 divide-y divide-gray-100">
+                  {addresses.map((address, index) => {
+                    const isSelected =
+                      selectedAddress?.id === address.id &&
+                      selectedAddress?.uprn === address.uprn;
+
+                    return (
+                      <button
+                        key={
+                          address.id ||
+                          address.uprn ||
+                          `${address.display}-${index}`
+                        }
+                        type="button"
+                        onClick={() => handleSelectAddress(address)}
+                        className={`w-full flex items-start gap-2.5 p-3 text-left transition-colors cursor-pointer ${
+                          isSelected ? "bg-blue-50" : "hover:bg-gray-50"
+                        }`}
+                      >
+                        <MapPin className="w-4 h-4 text-[#0A3A66] shrink-0 mt-0.5" />
+
+                        <div className="flex-1 min-w-0">
+                          <p className="text-xs sm:text-sm font-semibold text-[#0E2F52]">
+                            {address.display}
+                          </p>
+
+                          <p className="text-xs text-gray-500 mt-0.5">
+                            {[address.city, address.postcode]
+                              .filter(Boolean)
+                              .join(", ")}
+                          </p>
+
+                          {address.qualifier && (
+                            <p className="text-[11px] text-gray-400 mt-0.5">
+                              {address.qualifier}
+                            </p>
+                          )}
+                        </div>
+
+                        {isSelected && (
+                          <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0 mt-0.5" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Selected Address Confirmation */}
+            {selectedAddress && (
               <div
                 role="status"
                 aria-live="polite"
-                className="max-w-lg mx-auto mb-5 bg-[#072340]/90 border border-white/15 rounded-2xl px-4 py-3.5 text-left text-xs text-slate-200"
+                className="max-w-lg mx-auto mb-5 rounded-2xl border border-emerald-300 bg-emerald-50 p-4 text-left text-[#0E2F52] shadow-md"
               >
-                <p className="leading-relaxed">{statusText}</p>
-                {resolvedAddresses.length > 0 && (
-                  <ul className="mt-2.5 pt-2.5 border-t border-white/10 space-y-1.5">
-                    {resolvedAddresses.map((addr) => (
-                      <li key={addr} className="text-slate-100 font-medium">
-                        {addr}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                <div className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[11px] font-bold uppercase tracking-wide text-emerald-700 mb-0.5">
+                      Selected address
+                    </p>
+
+                    <p className="text-xs sm:text-sm font-semibold text-[#0E2F52]">
+                      {selectedAddress.display}
+                    </p>
+
+                    <p className="text-xs text-gray-600 mt-1">
+                      Exact VAT-inclusive pricing and Home Digital Phone
+                      availability can now be confirmed for this address.
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={() => handleSelectAddress(null)}
+                      className="text-xs font-semibold text-[#0A3A66] hover:underline mt-1.5 cursor-pointer"
+                    >
+                      Change address
+                    </button>
+                  </div>
+                </div>
               </div>
             )}
 

@@ -10,18 +10,28 @@ import {
   Info,
 } from "lucide-react";
 
-const HOME_PHONE_STEPS = [
+interface HomePhoneStepItem {
+  readonly id: string;
+  readonly icon: React.ComponentType<{ className?: string }>;
+  readonly title: string;
+  readonly subtitle: string;
+}
+
+const HOME_PHONE_STEPS: readonly HomePhoneStepItem[] = [
   {
+    id: "your-phone",
     icon: Phone,
     title: "Your phone",
     subtitle: "Often your existing handset",
   },
   {
+    id: "your-router",
     icon: Monitor,
     title: "Your router",
     subtitle: "Over your broadband",
   },
   {
+    id: "the-network",
     icon: Globe,
     title: "The network",
     subtitle: "Carries the call",
@@ -30,10 +40,13 @@ const HOME_PHONE_STEPS = [
 
 export default function HomeDigitalPhoneHero() {
   return (
-    <section className="relative w-full min-h-[640px] bg-[#0B2545] text-white font-sans antialiased overflow-hidden flex items-center">
+    <section
+      aria-label="Home Digital Phone"
+      className="relative w-full min-h-[640px] bg-[#0B2545] text-white font-sans antialiased overflow-hidden flex items-center"
+    >
       {/* Full-bleed background image */}
       <Image
-        src="/Images/home/1.png"
+        src="/Images/home/bg.png"
         alt="Smartphone displaying digital communications and network interface"
         fill
         className="object-cover object-center"
@@ -45,14 +58,14 @@ export default function HomeDigitalPhoneHero() {
         className="absolute inset-0 z-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(90deg, rgba(11, 37, 69, 0.94) 0%, rgba(11, 37, 69, 0.85) 52%, rgba(15, 48, 92, 0.68) 100%)",
+            "linear-gradient(90deg, rgba(11, 37, 69, 0.94) 0%, rgba(11, 37, 69, 0.85) 52%, rgba(15, 48, 92, 0.72) 100%)",
         }}
         aria-hidden="true"
       />
 
       {/* Subtle Decorative Outline Circle on Bottom-Right */}
       <div
-        className="pointer-events-none select-none absolute -bottom-28 -right-12 w-80 h-80 sm:w-96 sm:h-96 rounded-full border border-white/15 z-0"
+        className="pointer-events-none select-none z-0 hidden md:block absolute -bottom-28 -right-16 w-[440px] h-[440px] rounded-full border border-white/10"
         aria-hidden="true"
       />
 
@@ -102,7 +115,7 @@ export default function HomeDigitalPhoneHero() {
 
             {/* Power Cut & 999 Safety Footnote */}
             <div className="flex items-start gap-2.5 pt-1 text-xs sm:text-sm text-slate-200/90 max-w-xl leading-relaxed">
-              <AlertTriangle className="w-4 h-4 text-slate-200 shrink-0 mt-0.5" />
+              <AlertTriangle className="w-4 h-4 text-[#F5B82E] shrink-0 mt-0.5" />
               <span>
                 A digital phone needs power and broadband, so it may not work in
                 a power cut. Keep a backup for 999, and read the safety points
@@ -113,7 +126,7 @@ export default function HomeDigitalPhoneHero() {
 
           {/* Right Column: Translucent Glassmorphic Flow Card */}
           <div className="lg:col-span-6">
-            <div className="bg-[#0E2F52]/45 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl">
+            <div className="bg-[#FFFFFF0F] border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl">
               {/* Card Header */}
               <div className="mb-5">
                 <h2 className="text-lg font-extrabold text-white mb-1">
@@ -125,14 +138,14 @@ export default function HomeDigitalPhoneHero() {
               </div>
 
               {/* 3-Step Connection Chain */}
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {HOME_PHONE_STEPS.map((item) => {
                   const IconComponent = item.icon;
 
                   return (
                     <div
-                      key={item.title}
-                      className="bg-[#0B2545]/75 border border-white/10 rounded-2xl px-4 py-3.5 flex items-center gap-4"
+                      key={item.id}
+                      className="bg-[#08254366] border border-white/10 rounded-2xl px-4 py-3.5 flex items-center gap-4"
                     >
                       <div className="w-9 h-9 rounded-lg bg-[#F5B82E] text-[#0E2F52] flex items-center justify-center shrink-0">
                         <IconComponent className="w-4 h-4 stroke-[2.2]" />
@@ -155,7 +168,7 @@ export default function HomeDigitalPhoneHero() {
                 <Info className="w-3.5 h-3.5 text-slate-300 shrink-0 mt-0.5" />
                 <span>
                   Your existing handset usually plugs into the router or an
-                  adapter — not the old wall socket.
+                  adapter &mdash; not the old wall socket.
                 </span>
               </div>
             </div>
