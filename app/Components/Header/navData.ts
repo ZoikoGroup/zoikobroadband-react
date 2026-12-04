@@ -175,7 +175,7 @@ export const NAV: NavItem[] = [
         title: "Business voice",
         icon: Briefcase,
         links: [
-          { label: "Business VoIP", href: "/digital-lines" },
+          { label: "Business VoIP", href: "/business-voip" },
           { label: "Cloud phone solutions", href: "/digital-cloud-phone-solutions" },
           { label: "Call features and options", href: "/business-calling-features" },
           { label: "Business number transfer", href: "/digital-lines" },
@@ -238,10 +238,10 @@ export const NAV: NavItem[] = [
         title: "Business bundles",
         icon: Briefcase,
         links: [
-          { label: "Broadband & business VoIP", href: "/bundles" },
-          { label: "Business connectivity & mobile", href: "/bundles" },
-          { label: "Multi-site options", href: "/multi-site-phone-connectivity" },
-          { label: "Request a bundle quote", href: "/bundles" },
+          { label: "Broadband & business VoIP", href: "/broadband-broadband-voip" },
+          { label: "Business connectivity & mobile", href: "/connectivity-mobile" },
+          { label: "Multi-site options", href: "/multi-site-bundle" },
+          { label: "Request a bundle quote", href: "/tailored-bundle-quote" },
         ],
       },
       {
