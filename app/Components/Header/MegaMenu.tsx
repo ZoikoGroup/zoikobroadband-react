@@ -266,7 +266,7 @@ export function AccountPanel({ onNavigate }: { onNavigate: () => void }) {
             </Link>
             <ul className="mt-3">
               <li><MenuLink href="/login" label="Forgotten password" onNavigate={onNavigate} icon={<KeyRound aria-hidden className={icon} />} /></li>
-              <li><MenuLink href="/login" label="Track an order" onNavigate={onNavigate} icon={<Package aria-hidden className={icon} />} /></li>
+              <li><MenuLink href="/track-your-order" label="Track an order" onNavigate={onNavigate} icon={<Package aria-hidden className={icon} />} /></li>
               <li><MenuLink href="/get-help" label="Account help & support" onNavigate={onNavigate} icon={<LifeBuoy aria-hidden className={icon} />} /></li>
             </ul>
           </div>

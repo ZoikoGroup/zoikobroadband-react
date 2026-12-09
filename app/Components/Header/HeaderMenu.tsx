@@ -82,7 +82,7 @@ export default function HeaderMenu() {
           </div>
 
           <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600 dark:text-slate-300">
-            <Link href="/login" onClick={close} className="hover:underline">Track order</Link>
+            <Link href="/track-your-order" onClick={close} className="hover:underline">Track order</Link>
             <Link href="/contact-us" onClick={close} className="hover:underline">Contact us</Link>
             <Link href="/accessibility-statement" onClick={close} className="hover:underline">Accessibility</Link>
           </div>

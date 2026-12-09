@@ -62,8 +62,8 @@ export const FOOTER_SECTIONS: FooterSection[] = [
       { name: "Home Bundles", href: "/bundles" },
       { name: "Business Bundles", href: "/compare-business-bundles" },
       { name: "Broadband & Mobile", href: "/broadband-mobile" },
-      { name: "Compare Bundle Savings", href: "/compare-home-bundles" },
-      { name: "Bundle Terms & Eligibility", href: "/terms-conditions" },
+      { name: "Compare Bundle Savings", href: "/see-your-savings" },
+      { name: "Bundle Terms & Eligibility", href: "/bundle-terms-elligibility" },
     ],
   },
   {
@@ -95,7 +95,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     title: "Help & Support",
     icon: Headphones,
     links: [
-      { name: "Help Centre & FAQs", href: "/get-help" },
+      { name: "Help Centre & FAQs", href: "/help-centre-faqs" },
       { name: "Broadband Troubleshooting", href: "/led-light-meanings" },
       { name: "Report a Fault", href: "/report-a-fault" },
       { name: "Service Status & Updates", href: "/report-a-fault" },
@@ -108,7 +108,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     icon: CircleUserRound,
     links: [
       { name: "Log In to My Account", href: "/login" },
-      { name: "Track Your Order", href: "/dashboard" },
+      { name: "Track Your Order", href: "/track-your-order" },
       { name: "Billing & Payments", href: "/payments-billing" },
       { name: "Manage Your Services", href: "/managed-services" },
       { name: "Account Security", href: "/dashboard" },
@@ -119,8 +119,8 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     title: "Wi-Fi & Equipment",
     icon: Wifi,
     links: [
-      { name: "Routers & Wi-Fi", href: "/phone-router-setup" },
-      { name: "Installation Guides", href: "/installation-guide" },
+      { name: "Routers & Wi-Fi", href: "/wifi-router-support" },
+      { name: "Installation Guides", href: "/installation-setup-guides" },
       { name: "Improve Your Wi-Fi", href: "/change-wi-fi-channel" },
       { name: "Equipment & Returns", href: "/get-help" },
       { name: "Digital Phone Set-up", href: "/digital-lines" },
@@ -134,7 +134,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
       { name: "Fibre Explained", href: "/blogs" },
       { name: "Broadband Speed Guide", href: "/wired-a-wireless-speed" },
       { name: "Switching Guides", href: "/blogs" },
-      { name: "Online Safety", href: "/blogs" },
+      { name: "Online Safety", href: "/security-online-safety" },
       { name: "Customer FAQs", href: "/get-help" },
     ],
   },
@@ -155,22 +155,22 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     title: "Legal & Trust",
     icon: ShieldCheck,
     links: [
-      { name: "Terms & Conditions", href: "/terms-conditions" },
+      { name: "Terms & Conditions", href: "/terms-and-conditions" },
       { name: "Privacy Notice", href: "/privacy-notice" },
       { name: "Cookie Policy & Settings", href: "/cookies-policy" },
-      { name: "Complaints & ADR", href: "/contact-us" },
+      { name: "Complaints & ADR", href: "/complaints-resolution" },
       { name: "Accessibility & Inclusion", href: "/accessibility-statement" },
     ],
   },
 ];
 
 export const BOTTOM_LINKS: FooterLink[] = [
-  { name: "Terms & Conditions", href: "/terms-conditions" },
+  { name: "Terms & Conditions", href: "/terms-and-conditions" },
   { name: "Privacy Notice", href: "/privacy-notice" },
   { name: "Cookie Policy", href: "/cookies-policy" },
   { name: "Cookie Settings", href: "/cookies-policy" },
-  { name: "Accessibility", href: "/accessibility-statement" },
-  { name: "Complaints & ADR", href: "/contact-us" },
+  { name: "Accessibility", href: "/accessibility-support" },
+  { name: "Complaints & ADR", href: "/complaints-resolution" },
   { name: "Digital Voice 999 Guidance", href: "/digital-lines" },
   // Kept from the previous footer so no page loses its footer link
   { name: "Refer a Friend", href: "/refer-a-friend" },
