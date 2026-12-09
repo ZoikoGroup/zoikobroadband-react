@@ -48,7 +48,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     icon: Phone,
     links: [
       { name: "Home Digital Phone", href: "/home-digital-phone" },
-      { name: "Business VoIP", href: "/digital-lines" },
+      { name: "Business VoIP", href: "/business-voip" },
       { name: "Cloud Phone Solutions", href: "/cloud-phone-solutions" },
       { name: "Keep Your Number", href: "/digital-keep-your-number" },
       { name: "Emergency Calling Guide", href: "/emergency-calling-guidance" },
@@ -98,7 +98,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
       { name: "Help Centre & FAQs", href: "/help-centre-faqs" },
       { name: "Broadband Troubleshooting", href: "/led-light-meanings" },
       { name: "Report a Fault", href: "/report-a-fault" },
-      { name: "Service Status & Updates", href: "/report-a-fault" },
+      { name: "Service Status & Updates", href: "/service-status-updates" },
       { name: "Contact Support", href: "/contact-us" },
     ],
   },

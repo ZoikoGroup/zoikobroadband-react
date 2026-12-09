@@ -118,7 +118,7 @@ export const NAV: NavItem[] = [
           { label: "Cloud phone solutions", href: "/business-cloud-phone-solutions" },
           { label: "Keep your business number", href: "/keep-your-phone-number" },
           { label: "Call features & add-ons", href: "/business-calling-features" },
-          { label: "VoIP support", href: "/get-help" },
+          { label: "VoIP support", href: "/digital-lines-voip-help" },
         ],
       },
       {
@@ -300,7 +300,7 @@ export const NAV: NavItem[] = [
         links: [
           { label: "Track your order", href: "/track-your-order" },
           { label: "Report a broadband fault", href: "/report-a-fault" },
-          { label: "Service status & updates", href: "/report-a-fault" },
+          { label: "Service status & updates", href: "/service-status-updates" },
           { label: "Billing & payments", href: "/payments-billing" },
           { label: "Sign in to manage service", href: "/login" },
         ],
@@ -311,7 +311,7 @@ export const NAV: NavItem[] = [
         links: [
           { label: "Switch to Zoiko", href: "/why-zoiko" },
           { label: "Moving home", href: "/moving-home" },
-          { label: "Change or cancel a plan", href: "/contact-us" },
+          { label: "Change or cancel a plan", href: "/cancellation-end-of-contract" },
           { label: "Complaints & escalation", href: "/complaints-resolution" },
           { label: "Accessibility support", href: "/accessibility-support" },
         ],
