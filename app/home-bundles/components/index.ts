@@ -1,0 +1,9 @@
+export { default as HomeBundlesHero } from "./HomeBundlesHero";
+export { default as HomeBundlesSubNav } from "./HomeBundlesSubNav";
+export { default as WhatYouCanAddSection } from "./WhatYouCanAddSection";
+export { default as HomeExploreBundlesSection } from "./HomeExploreBundlesSection";
+export { default as HomeConnectivityBaseSection } from "./HomeConnectivityBaseSection";
+export { default as HomeWhyZoikoSection } from "./HomeWhyZoikoSection";
+export { default as HomeBundlesFaqSection } from "./HomeBundlesFaqSection";
+export { default as HomeBundlesRelatedPages } from "./HomeBundlesRelatedPages";
+export { default as HomeBundlesCtaSection } from "./HomeBundlesCtaSection";
