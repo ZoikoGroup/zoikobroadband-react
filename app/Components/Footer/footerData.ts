@@ -71,10 +71,10 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     title: "Check Availability",
     icon: MapPin,
     links: [
-      { name: "Check Broadband Availability", href: "/check-availability" },
+      { name: "Check Broadband Availability", href: "/check-broadband-availability" },
       { name: "Address Checker", href: "/check-my-postcode" },
       { name: "Find Your Plan", href: "/fibre-packages" },
-      { name: "Broadband Coverage FAQs", href: "/check-my-postcode" },
+      { name: "Broadband Coverage FAQs", href: "/broadband-coverage-faqs" },
       { name: "Installation Availability", href: "/setup-installation" },
     ],
   },
