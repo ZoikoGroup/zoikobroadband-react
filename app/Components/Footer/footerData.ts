@@ -76,6 +76,11 @@ export const FOOTER_SECTIONS: FooterSection[] = [
       { name: "Find Your Plan", href: "/find-your-plan" },
       { name: "Broadband Coverage FAQs", href: "/check-my-postcode" },
       { name: "Installation Availability", href: "/installation-availability" },
+      { name: "Check Broadband Availability", href: "/check-broadband-availability" },
+      { name: "Address Checker", href: "/check-my-postcode" },
+      { name: "Find Your Plan", href: "/fibre-packages" },
+      { name: "Broadband Coverage FAQs", href: "/broadband-coverage-faqs" },
+      { name: "Installation Availability", href: "/setup-installation" },
     ],
   },
   {
