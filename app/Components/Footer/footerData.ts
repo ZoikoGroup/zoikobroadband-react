@@ -72,10 +72,10 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     icon: MapPin,
     links: [
       { name: "Check Broadband Availability", href: "/check-availability" },
-      { name: "Address Checker", href: "/check-my-postcode" },
-      { name: "Find Your Plan", href: "/fibre-packages" },
+      { name: "Address Checker", href: "/address-checker" },
+      { name: "Find Your Plan", href: "/find-your-plan" },
       { name: "Broadband Coverage FAQs", href: "/check-my-postcode" },
-      { name: "Installation Availability", href: "/setup-installation" },
+      { name: "Installation Availability", href: "/installation-availability" },
     ],
   },
   {
@@ -96,7 +96,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     icon: Headphones,
     links: [
       { name: "Help Centre & FAQs", href: "/help-centre-faqs" },
-      { name: "Broadband Troubleshooting", href: "/led-light-meanings" },
+      { name: "Broadband Troubleshooting", href: "/help-broadband-troubleshooting" },
       { name: "Report a Fault", href: "/report-a-fault" },
       { name: "Service Status & Updates", href: "/service-status-updates" },
       { name: "Contact Support", href: "/contact-us" },
