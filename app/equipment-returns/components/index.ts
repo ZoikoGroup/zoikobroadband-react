@@ -1,0 +1,12 @@
+export { default as EquipmentReturnsHero } from "./EquipmentReturnsHero";
+export { default as EquipmentReturnsSubNav } from "./EquipmentReturnsSubNav";
+export { default as EquipmentNoticeSection } from "./EquipmentNoticeSection";
+export { default as YourEquipmentSection } from "./YourEquipmentSection";
+export { default as WhatToDoSection } from "./WhatToDoSection";
+export { default as HowReturnsWorkSection } from "./HowReturnsWorkSection";
+export { default as EssentialKitWarningSection } from "./EssentialKitWarningSection";
+export { default as RecyclingSection } from "./RecyclingSection";
+export { default as AskAboutReturnFormSection } from "./AskAboutReturnFormSection";
+export { default as EquipmentReturnsFaqSection } from "./EquipmentReturnsFaqSection";
+export { default as EquipmentReturnsRelatedPages } from "./EquipmentReturnsRelatedPages";
+export { default as EquipmentReturnsCtaSection } from "./EquipmentReturnsCtaSection";

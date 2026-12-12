@@ -1,0 +1,13 @@
+export { default as DigitalPhoneSetupHero } from "./DigitalPhoneSetupHero";
+export { default as DigitalPhoneSetupSubNav } from "./DigitalPhoneSetupSubNav";
+export { default as SafetyFirstBannerSection } from "./SafetyFirstBannerSection";
+export { default as YourSetupSection } from "./YourSetupSection";
+export { default as PrepareSafelySection } from "./PrepareSafelySection";
+export { default as IdentifyKitSection } from "./IdentifyKitSection";
+export { default as ConnectingPhoneRouterSection } from "./ConnectingPhoneRouterSection";
+export { default as VerifyPhoneSection } from "./VerifyPhoneSection";
+export { default as TroubleshootingRecoverySection } from "./TroubleshootingRecoverySection";
+export { default as AssistedAccessibleSupportSection } from "./AssistedAccessibleSupportSection";
+export { default as DigitalPhoneSetupFaqSection } from "./DigitalPhoneSetupFaqSection";
+export { default as DigitalPhoneSetupRelatedGuides } from "./DigitalPhoneSetupRelatedGuides";
+export { default as DigitalPhoneSetupCtaSection } from "./DigitalPhoneSetupCtaSection";
