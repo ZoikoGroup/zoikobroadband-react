@@ -1,0 +1,10 @@
+export { default as CheckAvailabilityHero } from "./CheckAvailabilityHero";
+export { default as CheckAvailabilitySubNav } from "./CheckAvailabilitySubNav";
+export { default as PropertyCheckNoticeSection } from "./PropertyCheckNoticeSection";
+export { default as PostcodeAddressCheckerSection } from "./PostcodeAddressCheckerSection";
+export { default as WhatResultsMeanSection } from "./WhatResultsMeanSection";
+export { default as YourPrivacySection } from "./YourPrivacySection";
+export { default as AvailabilityHelpSection } from "./AvailabilityHelpSection";
+export { default as CheckAvailabilityFaqSection } from "./CheckAvailabilityFaqSection";
+export { default as CheckAvailabilityRelatedPages } from "./CheckAvailabilityRelatedPages";
+export { default as CheckAvailabilityCtaSection } from "./CheckAvailabilityCtaSection";
