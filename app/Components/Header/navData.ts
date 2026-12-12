@@ -288,7 +288,7 @@ export const NAV: NavItem[] = [
         icon: LifeBuoy,
         links: [
           { label: "Help Centre & FAQs", href: "/help-centre-faqs" },
-          { label: "Broadband troubleshooting", href: "/led-light-meanings" },
+          { label: "Broadband troubleshooting", href: "/help-broadband-troubleshooting" },
           { label: "Routers & Wi-Fi help", href: "/wifi-router-support" },
           { label: "Digital Lines support", href: "/digital-lines" },
           { label: "Installation guides", href: "/installation-setup-guides" },
@@ -301,7 +301,7 @@ export const NAV: NavItem[] = [
           { label: "Track your order", href: "/track-your-order" },
           { label: "Report a broadband fault", href: "/report-a-fault" },
           { label: "Service status & updates", href: "/service-status-updates" },
-          { label: "Billing & payments", href: "/payments-billing" },
+          { label: "Billing & payments", href: "/help-billing-payments" },
           { label: "Sign in to manage service", href: "/login" },
         ],
       },
@@ -309,8 +309,8 @@ export const NAV: NavItem[] = [
         title: "Switching & policies",
         icon: ArrowLeftRight,
         links: [
-          { label: "Switch to Zoiko", href: "/why-zoiko" },
-          { label: "Moving home", href: "/moving-home" },
+          { label: "Switch to Zoiko", href: "/help-switch-to-zoiko" },
+          { label: "Moving home", href: "/help-moving-home" },
           { label: "Change or cancel a plan", href: "/cancellation-end-of-contract" },
           { label: "Complaints & escalation", href: "/complaints-resolution" },
           { label: "Accessibility support", href: "/accessibility-support" },
