@@ -179,7 +179,7 @@ export const NAV: NavItem[] = [
           { label: "Cloud phone solutions", href: "/digital-cloud-phone-solutions" },
           { label: "Call features and options", href: "/business-calling-features" },
           { label: "Business number transfer", href: "/digital-lines" },
-          { label: "Request a voice quote", href: "/digital-request-a-business-quote" },
+          { label: "Request a voice quote", href: "/digital-request-a-tailored-quote" },
         ],
       },
       {
