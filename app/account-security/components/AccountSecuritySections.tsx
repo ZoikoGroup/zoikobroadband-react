@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   AlertCircle,
   ArrowRight,
@@ -242,6 +243,7 @@ const SECURITY_RELATED_PAGES: readonly SecurityRelatedPageItem[] = [
 ] as const;
 
 export default function AccountSecuritySections() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isSigningIn, setIsSigningIn] = useState(false);
@@ -270,40 +272,40 @@ export default function AccountSecuritySections() {
     setSignInStatus(null);
 
     try {
-      const response = await fetch("/api/account/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/accounts/login/`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: trimmedEmail,
+            password,
+          }),
         },
-        body: JSON.stringify({
-          email: trimmedEmail,
-          password,
-        }),
-      });
+      );
 
-      const payload = (await response.json().catch(() => null)) as {
-        message?: string;
+      const payload = (await response.json()) as {
         error?: string;
-      } | null;
+        token: string;
+        user: unknown;
+      };
 
       if (!response.ok) {
-        setSignInError(
-          payload?.message ||
-            payload?.error ||
-            "Unable to sign in right now. Please check your details or try again.",
-        );
+        setSignInError(payload.error || "Invalid credentials");
         return;
       }
 
-      setSignInStatus(
-        payload?.message ||
-          "Sign-in request submitted. Your security options, devices and sessions appear only once signed in and verified.",
-      );
+      localStorage.setItem("token", payload.token);
+      localStorage.setItem("user", JSON.stringify(payload.user));
+      window.dispatchEvent(new Event("authChanged"));
+
+      setSignInStatus("Logged in successfully!");
       setPassword("");
+      router.push("/dashboard");
     } catch {
-      setSignInError(
-        "Unable to reach the sign-in service right now. Please try again shortly.",
-      );
+      setSignInError("Something went wrong");
     } finally {
       setIsSigningIn(false);
     }

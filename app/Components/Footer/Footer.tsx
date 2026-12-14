@@ -18,7 +18,7 @@ const supportLinks = [
   { name: "Contact Support", href: "/contact-us" },
   { name: "Track Order", href: "/track-your-order" },
   { name: "Report a Fault", href: "/report-a-fault" },
-  { name: "Service Status", href: "/report-a-fault" },
+  { name: "Service Status", href: "/service-status-updates" },
 ];
 
 export default function Footer() {
