@@ -1,0 +1,12 @@
+export { default as HowSwitchingWorksHero } from "./HowSwitchingWorksHero";
+export { default as HowSwitchingWorksSubNav } from "./HowSwitchingWorksSubNav";
+export { default as SwitchingNoticeSection } from "./SwitchingNoticeSection";
+export { default as WhichOneSection } from "./WhichOneSection";
+export { default as StepByStepSection } from "./StepByStepSection";
+export { default as NumbersServicesSection } from "./NumbersServicesSection";
+export { default as DatesChargesSection } from "./DatesChargesSection";
+export { default as SwitchingSafetySection } from "./SwitchingSafetySection";
+export { default as ReadyToSwitchSection } from "./ReadyToSwitchSection";
+export { default as HowSwitchingWorksFaqSection } from "./HowSwitchingWorksFaqSection";
+export { default as HowSwitchingWorksRelatedPages } from "./HowSwitchingWorksRelatedPages";
+export { default as HowSwitchingWorksCtaSection } from "./HowSwitchingWorksCtaSection";
