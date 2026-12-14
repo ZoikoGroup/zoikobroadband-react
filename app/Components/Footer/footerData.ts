@@ -88,7 +88,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     title: "Switching & Moving",
     icon: ArrowLeftRight,
     links: [
-      { name: "Switch to Zoiko", href: "/switch-to-zoiko" },
+      { name: "Switch to Zoiko", href: "/footer-switch-to-zoiko" },
       { name: "Moving Home", href: "/moving-home" },
       { name: "How Switching Works", href: "/setup-installation" },
       { name: "Keep Your Number", href: "/keep-your-phone-number" },
@@ -113,7 +113,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     icon: CircleUserRound,
     links: [
       { name: "Log In to My Account", href: "/login" },
-      { name: "Track Your Order", href: "/track-your-order" },
+      { name: "Track Your Order", href: "/footer-track-your-order" },
       { name: "Billing & Payments", href: "/payments-billing" },
       { name: "Manage Your Services", href: "/managed-services" },
       { name: "Account Security", href: "/dashboard" },
