@@ -90,8 +90,8 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     links: [
       { name: "Switch to Zoiko", href: "/switch-to-zoiko" },
       { name: "Moving Home", href: "/moving-home" },
-      { name: "How Switching Works", href: "/setup-installation" },
-      { name: "Keep Your Number", href: "/keep-your-phone-number" },
+      { name: "How Switching Works", href: "/how-switching-works" },
+      { name: "Keep Your Number", href: "/keep-your-number" },
       { name: "Installation & Set-up", href: "/installation-setup" },
     ],
   },
