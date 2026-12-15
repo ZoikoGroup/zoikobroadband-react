@@ -1,32 +1,100 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
+import { Eye, EyeOff, KeyRound, UserRound, Lock } from "lucide-react";
 
 type Tab = "profile" | "password";
 
-export default function EditProfile() {
+export type ProfileData = {
+  first_name: string;
+  last_name: string;
+  username: string;
+  email: string;
+};
+
+type Props = {
+  token: string | null;
+  profile: ProfileData;
+  setProfile: React.Dispatch<React.SetStateAction<ProfileData>>;
+};
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+
+const inputClass =
+  "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#0B2F5B] " +
+  "placeholder:text-slate-400 outline-none transition focus:border-[#1257B8] focus:ring-2 focus:ring-[#1257B8]/15";
+
+const labelClass = "mb-1.5 block text-[13px] font-semibold text-[#0B2F5B]";
+
+const primaryBtn =
+  "inline-flex items-center justify-center rounded-xl bg-[#0B2F5B] px-7 py-3 text-sm font-semibold text-white " +
+  "shadow-[0_8px_20px_-8px_rgba(11,47,91,0.6)] transition hover:bg-[#123E73] disabled:cursor-not-allowed disabled:opacity-60";
+
+function Message({ msg }: { msg: { type: "success" | "error"; text: string } | null }) {
+  if (!msg) return null;
+  return (
+    <p
+      role="status"
+      className={`rounded-xl px-4 py-3 text-sm font-medium ${
+        msg.type === "success" ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-600"
+      }`}
+    >
+      {msg.text}
+    </p>
+  );
+}
+
+function PasswordInput({
+  id,
+  name,
+  label,
+  value,
+  placeholder,
+  onChange,
+}: {
+  id: string;
+  name: string;
+  label: string;
+  value: string;
+  placeholder: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+}) {
+  const [show, setShow] = useState(false);
+  return (
+    <div>
+      <label htmlFor={id} className={labelClass}>
+        {label}
+      </label>
+      <div className="relative">
+        <input
+          id={id}
+          type={show ? "text" : "password"}
+          name={name}
+          value={value}
+          onChange={onChange}
+          placeholder={placeholder}
+          className={`${inputClass} pr-12`}
+          required
+        />
+        <button
+          type="button"
+          onClick={() => setShow((v) => !v)}
+          aria-label={show ? "Hide password" : "Show password"}
+          className="absolute inset-y-0 right-0 flex items-center px-4 text-slate-400 transition hover:text-[#0B2F5B]"
+        >
+          {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** Account settings card: edit profile + change password (same API calls as before). */
+export default function EditProfile({ token, profile, setProfile }: Props) {
   const [activeTab, setActiveTab] = useState<Tab>("profile");
 
-  // ── Profile state ──────────────────────────────────────────────
-  const getStoredUser = () => {
-    try {
-      const raw = typeof window !== "undefined" ? localStorage.getItem("user") : null;
-      return raw ? JSON.parse(raw) : {};
-    } catch {
-      return {};
-    }
-  };
-  const storedUser = getStoredUser();
-
-  const [profile, setProfile] = useState({
-    first_name: storedUser.first_name || "",
-    last_name: storedUser.last_name || "",
-    username: storedUser.username || "",
-    email: storedUser.email || "",
-  });
   const [profileLoading, setProfileLoading] = useState(false);
   const [profileMsg, setProfileMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
-  // ── Password state ─────────────────────────────────────────────
   const [passwords, setPasswords] = useState({
     current_password: "",
     new_password: "",
@@ -34,12 +102,6 @@ export default function EditProfile() {
   });
   const [passwordLoading, setPasswordLoading] = useState(false);
   const [passwordMsg, setPasswordMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
-  const [showCurrent, setShowCurrent] = useState(false);
-  const [showNew, setShowNew] = useState(false);
-  const [showConfirm, setShowConfirm] = useState(false);
-
-  // ── Helpers ────────────────────────────────────────────────────
-  const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
 
   const handleProfileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setProfile((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -48,55 +110,6 @@ export default function EditProfile() {
   const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setPasswords((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
-
-  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-
-  // ── Load the live profile so first/last name always show ───────
-  useEffect(() => {
-    if (!token) return;
-    let active = true;
-    (async () => {
-      try {
-        const res = await fetch(`${API_BASE_URL}/api/accounts/dashboard/`, {
-          headers: { Authorization: `Token ${token}` },
-        });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!active) return;
-
-        setProfile({
-          first_name: data.first_name || "",
-          last_name: data.last_name || "",
-          username: data.username || "",
-          email: data.email || "",
-        });
-
-        // Keep the cached user in sync for other screens.
-        try {
-          const raw = localStorage.getItem("user");
-          const prev = raw ? JSON.parse(raw) : {};
-          localStorage.setItem(
-            "user",
-            JSON.stringify({
-              ...prev,
-              first_name: data.first_name,
-              last_name: data.last_name,
-              username: data.username,
-              email: data.email,
-            })
-          );
-        } catch {
-          /* ignore cache write errors */
-        }
-      } catch {
-        /* keep localStorage-derived values on failure */
-      }
-    })();
-    return () => {
-      active = false;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   // ── Submit profile ─────────────────────────────────────────────
   const submitProfile = async (e: React.FormEvent) => {
@@ -119,6 +132,22 @@ export default function EditProfile() {
       const data = await res.json();
       if (res.ok) {
         setProfileMsg({ type: "success", text: "Profile updated successfully." });
+        // Keep the cached user (used by the header) in sync.
+        try {
+          const prev = JSON.parse(localStorage.getItem("user") || "{}");
+          localStorage.setItem(
+            "user",
+            JSON.stringify({
+              ...prev,
+              first_name: profile.first_name,
+              last_name: profile.last_name,
+              username: profile.username,
+            })
+          );
+          window.dispatchEvent(new Event("authChanged"));
+        } catch {
+          /* ignore cache write errors */
+        }
       } else {
         const errors = Object.values(data).flat().join(" ");
         setProfileMsg({ type: "error", text: errors || "Failed to update profile." });
@@ -163,77 +192,58 @@ export default function EditProfile() {
     }
   };
 
-  // ── Shared input style ─────────────────────────────────────────
-  const inputClass =
-    "w-full px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-600 " +
-    "bg-white dark:bg-gray-700 text-[#10446C] dark:text-white " +
-    "text-sm focus:outline-none focus:ring-2 focus:ring-[#F5C241] transition";
-
-  const labelClass = "block text-sm font-medium text-[#10446C] dark:text-gray-300 mb-1";
-
-  const EyeIcon = ({ open }: { open: boolean }) => (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      className="w-5 h-5"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={1.8}
-    >
-      {open ? (
-        <>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
-          <circle cx="12" cy="12" r="3" />
-        </>
-      ) : (
-        <>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M17.94 17.94A10.94 10.94 0 0112 19C5 19 1 12 1 12a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19M3 3l18 18" />
-        </>
-      )}
-    </svg>
-  );
+  const tabs: { key: Tab; label: string; icon: typeof UserRound }[] = [
+    { key: "profile", label: "Personal information", icon: UserRound },
+    { key: "password", label: "Change password", icon: KeyRound },
+  ];
 
   return (
-    <section className="min-h-screen bg-[#f8fafc] dark:bg-gray-900 transition-colors duration-300">
-
-      {/* ── Header ── */}
-      <div className="bg-[#10446C] dark:bg-gray-800 text-white py-12 px-6 sm:px-8 lg:px-20">
-        <h1 className="text-2xl sm:text-3xl font-bold">Edit Profile</h1>
-        <p className="mt-2 text-white/80 dark:text-gray-300 text-sm sm:text-base">
-          Manage your personal information and account security
-        </p>
-      </div>
-
-      {/* ── Body ── */}
-      <div className="px-6 sm:px-8 lg:px-20 py-10 max-w-3xl mx-auto">
-
-        {/* Tabs */}
-        <div className="flex gap-2 bg-white dark:bg-gray-800 rounded-xl p-1.5 shadow-sm mb-8 border border-gray-200 dark:border-gray-700">
-          {(["profile", "password"] as Tab[]).map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`flex-1 py-2.5 rounded-lg text-sm font-semibold transition
-                ${activeTab === tab
-                  ? "bg-[#fefbf4] dark:bg-gray-700 border-b-2 border-[#F5C241] text-[#10446C] dark:text-yellow-400"
-                  : "text-gray-500 dark:text-gray-400 hover:text-[#10446C] dark:hover:text-white"
-                }`}
-            >
-              {tab === "profile" ? "Personal Information" : "Change Password"}
-            </button>
-          ))}
+    <section
+      id="account-settings"
+      aria-labelledby="account-settings-heading"
+      className="scroll-mt-28 rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_10px_30px_-18px_rgba(11,47,91,0.35)] sm:p-8"
+    >
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 id="account-settings-heading" className="text-xl font-extrabold text-[#0B2F5B]">
+            Account settings
+          </h2>
+          <p className="mt-1 text-sm text-slate-500">Update your details and keep your account secure.</p>
         </div>
 
+        <div role="tablist" aria-label="Account settings" className="flex rounded-xl bg-slate-100 p-1">
+          {tabs.map(({ key, label, icon: Icon }) => {
+            const active = activeTab === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveTab(key)}
+                className={`flex items-center gap-2 rounded-lg px-4 py-2 text-[13px] font-semibold transition ${
+                  active ? "bg-white text-[#0B2F5B] shadow-sm" : "text-slate-500 hover:text-[#0B2F5B]"
+                }`}
+              >
+                <Icon aria-hidden className="h-4 w-4" />
+                {label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="mt-6 border-t border-slate-100 pt-6">
         {/* ── Profile form ── */}
         {activeTab === "profile" && (
-          <form
-            onSubmit={submitProfile}
-            className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 sm:p-8 space-y-5"
-          >
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <form onSubmit={submitProfile} className="space-y-5">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
-                <label className={labelClass}>First Name</label>
+                <label htmlFor="first_name" className={labelClass}>
+                  First name
+                </label>
                 <input
+                  id="first_name"
                   name="first_name"
                   value={profile.first_name}
                   onChange={handleProfileChange}
@@ -242,8 +252,11 @@ export default function EditProfile() {
                 />
               </div>
               <div>
-                <label className={labelClass}>Last Name</label>
+                <label htmlFor="last_name" className={labelClass}>
+                  Last name
+                </label>
                 <input
+                  id="last_name"
                   name="last_name"
                   value={profile.last_name}
                   onChange={handleProfileChange}
@@ -251,157 +264,90 @@ export default function EditProfile() {
                   className={inputClass}
                 />
               </div>
+              <div>
+                <label htmlFor="username" className={labelClass}>
+                  Username
+                </label>
+                <input
+                  id="username"
+                  name="username"
+                  value={profile.username}
+                  onChange={handleProfileChange}
+                  placeholder="johnsmith"
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label htmlFor="email" className={labelClass}>
+                  Email address
+                </label>
+                <div className="relative">
+                  <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    value={profile.email}
+                    readOnly
+                    disabled
+                    aria-disabled="true"
+                    title="Email address cannot be changed"
+                    placeholder="john@example.com"
+                    className={`${inputClass} cursor-not-allowed bg-slate-50 pr-11 text-slate-500 focus:ring-0`}
+                  />
+                  <Lock aria-hidden className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                </div>
+                <p className="mt-1.5 text-xs text-slate-400">Email address cannot be changed.</p>
+              </div>
             </div>
 
-            <div>
-              <label className={labelClass}>Username</label>
-              <input
-                name="username"
-                value={profile.username}
-                onChange={handleProfileChange}
-                placeholder="johnsmith"
-                className={inputClass}
-              />
-            </div>
+            <Message msg={profileMsg} />
 
-            <div>
-              <label className={labelClass}>Email Address</label>
-              <input
-                type="email"
-                name="email"
-                value={profile.email}
-                readOnly
-                disabled
-                aria-disabled="true"
-                title="Email address cannot be changed"
-                placeholder="john@example.com"
-                className={`${inputClass} bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 cursor-not-allowed focus:ring-0`}
-              />
-              <p className="mt-1 text-xs text-gray-400 dark:text-gray-500">
-                Email address cannot be changed.
-              </p>
-            </div>
-
-            {profileMsg && (
-              <p
-                className={`text-sm font-medium px-4 py-3 rounded-lg ${
-                  profileMsg.type === "success"
-                    ? "bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-400"
-                    : "bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-400"
-                }`}
-              >
-                {profileMsg.text}
-              </p>
-            )}
-
-            <button
-              type="submit"
-              disabled={profileLoading}
-              className="w-full sm:w-auto px-8 py-2.5 bg-[#10446C] hover:bg-[#0d3859] dark:bg-yellow-400 dark:hover:bg-yellow-300 dark:text-gray-900 text-white text-sm font-semibold rounded-lg transition disabled:opacity-60"
-            >
-              {profileLoading ? "Saving…" : "Save Changes"}
+            <button type="submit" disabled={profileLoading} className={primaryBtn}>
+              {profileLoading ? "Saving…" : "Save changes"}
             </button>
           </form>
         )}
 
         {/* ── Password form ── */}
         {activeTab === "password" && (
-          <form
-            onSubmit={submitPassword}
-            className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 sm:p-8 space-y-5"
-          >
-            {/* Current password */}
-            <div>
-              <label className={labelClass}>Current Password</label>
-              <div className="relative">
-                <input
-                  type={showCurrent ? "text" : "password"}
+          <form onSubmit={submitPassword} className="space-y-5">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="sm:col-span-2 sm:max-w-[calc(50%-10px)]">
+                <PasswordInput
+                  id="current_password"
                   name="current_password"
+                  label="Current password"
                   value={passwords.current_password}
-                  onChange={handlePasswordChange}
                   placeholder="Enter current password"
-                  className={`${inputClass} pr-11`}
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowCurrent((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#10446C] dark:hover:text-white transition"
-                >
-                  <EyeIcon open={showCurrent} />
-                </button>
-              </div>
-            </div>
-
-            {/* New password */}
-            <div>
-              <label className={labelClass}>New Password</label>
-              <div className="relative">
-                <input
-                  type={showNew ? "text" : "password"}
-                  name="new_password"
-                  value={passwords.new_password}
                   onChange={handlePasswordChange}
-                  placeholder="Enter new password"
-                  className={`${inputClass} pr-11`}
-                  required
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowNew((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#10446C] dark:hover:text-white transition"
-                >
-                  <EyeIcon open={showNew} />
-                </button>
               </div>
+              <PasswordInput
+                id="new_password"
+                name="new_password"
+                label="New password"
+                value={passwords.new_password}
+                placeholder="Enter new password"
+                onChange={handlePasswordChange}
+              />
+              <PasswordInput
+                id="new_password2"
+                name="new_password2"
+                label="Confirm new password"
+                value={passwords.new_password2}
+                placeholder="Confirm new password"
+                onChange={handlePasswordChange}
+              />
             </div>
 
-            {/* Confirm new password */}
-            <div>
-              <label className={labelClass}>Confirm New Password</label>
-              <div className="relative">
-                <input
-                  type={showConfirm ? "text" : "password"}
-                  name="new_password2"
-                  value={passwords.new_password2}
-                  onChange={handlePasswordChange}
-                  placeholder="Confirm new password"
-                  className={`${inputClass} pr-11`}
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowConfirm((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#10446C] dark:hover:text-white transition"
-                >
-                  <EyeIcon open={showConfirm} />
-                </button>
-              </div>
-            </div>
-
-            {/* Password strength hint */}
-            <p className="text-xs text-gray-400 dark:text-gray-500">
+            <p className="text-xs text-slate-400">
               Password must be at least 8 characters and cannot be entirely numeric.
             </p>
 
-            {passwordMsg && (
-              <p
-                className={`text-sm font-medium px-4 py-3 rounded-lg ${
-                  passwordMsg.type === "success"
-                    ? "bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-400"
-                    : "bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-400"
-                }`}
-              >
-                {passwordMsg.text}
-              </p>
-            )}
+            <Message msg={passwordMsg} />
 
-            <button
-              type="submit"
-              disabled={passwordLoading}
-              className="w-full sm:w-auto px-8 py-2.5 bg-[#10446C] hover:bg-[#0d3859] dark:bg-yellow-400 dark:hover:bg-yellow-300 dark:text-gray-900 text-white text-sm font-semibold rounded-lg transition disabled:opacity-60"
-            >
-              {passwordLoading ? "Updating…" : "Update Password"}
+            <button type="submit" disabled={passwordLoading} className={primaryBtn}>
+              {passwordLoading ? "Updating…" : "Update password"}
             </button>
           </form>
         )}

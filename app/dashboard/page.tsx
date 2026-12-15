@@ -1,13 +1,6 @@
 import React from 'react'
-import EditProfile from './sections/EditProfile'
-import ProtectedRoute from '../Components/ProtectedRoute'
+import UserDashboard from './sections/UserDashboard'
 
 export default function page() {
-  return (
-    <>
-      {/* <ProtectedRoute> */}
-      <EditProfile />
-      {/* </ProtectedRoute> */}
-    </>
-  )
+  return <UserDashboard />
 }
