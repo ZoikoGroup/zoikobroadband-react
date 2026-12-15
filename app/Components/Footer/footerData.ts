@@ -112,11 +112,11 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     title: "My Account",
     icon: CircleUserRound,
     links: [
-      { name: "Log In to My Account", href: "/login" },
-      { name: "Track Your Order", href: "/footer-track-your-order" },
-      { name: "Billing & Payments", href: "/payments-billing" },
-      { name: "Manage Your Services", href: "/manage-your-services" },
-      { name: "Account Security", href: "/account-security" },
+      { name: "Log In to My Account", href: "/dashboard" },
+      { name: "Track Your Order", href: "/dashboard" },
+      { name: "Billing & Payments", href: "/dashboard" },
+      { name: "Manage Your Services", href: "/dashboard" },
+      { name: "Account Security", href: "/dashboard" },
     ],
   },
   {
