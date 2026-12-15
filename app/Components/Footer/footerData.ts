@@ -161,9 +161,9 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     icon: ShieldCheck,
     links: [
       { name: "Terms & Conditions", href: "/legal-terms-and-conditions" },
-      { name: "Privacy Notice", href: "/privacy-notice" },
+      { name: "Privacy Notice", href: "/footer-privacy-notice" },
       { name: "Cookie Policy & Settings", href: "/cookie-policy-settings" },
-      { name: "Complaints & ADR", href: "/complaints-resolution" },
+      { name: "Complaints & ADR", href: "/complaints-adr" },
       { name: "Accessibility & Inclusion", href: "/accessibility-statement" },
     ],
   },
