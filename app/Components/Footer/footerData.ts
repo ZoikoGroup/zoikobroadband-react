@@ -160,9 +160,9 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     title: "Legal & Trust",
     icon: ShieldCheck,
     links: [
-      { name: "Terms & Conditions", href: "/terms-and-conditions" },
+      { name: "Terms & Conditions", href: "/legal-terms-and-conditions" },
       { name: "Privacy Notice", href: "/privacy-notice" },
-      { name: "Cookie Policy & Settings", href: "/cookies-policy" },
+      { name: "Cookie Policy & Settings", href: "/cookie-policy-settings" },
       { name: "Complaints & ADR", href: "/complaints-resolution" },
       { name: "Accessibility & Inclusion", href: "/accessibility-statement" },
     ],
