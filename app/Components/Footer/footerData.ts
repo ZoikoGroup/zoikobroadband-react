@@ -136,9 +136,9 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     title: "Guides & Advice",
     icon: BookOpen,
     links: [
-      { name: "Fibre Explained", href: "/blogs" },
+      { name: "Fibre Explained", href: "/fibre-explained" },
       { name: "Broadband Speed Guide", href: "/wired-a-wireless-speed" },
-      { name: "Switching Guides", href: "/blogs" },
+      { name: "Switching Guides", href: "/switching-guides" },
       { name: "Online Safety", href: "/security-online-safety" },
       { name: "Customer FAQs", href: "/help-centre-faqs" },
     ],
@@ -148,9 +148,9 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     title: "About Zoiko",
     icon: Info,
     links: [
-      { name: "Why Choose Zoiko", href: "/why-zoiko" },
+      { name: "Why Choose Zoiko", href: "/why-choose-zoiko" },
       { name: "About Us", href: "/about-us" },
-      { name: "Our Connectivity Approach", href: "/ofcom-speed-commitment" },
+      { name: "Our Connectivity Approach", href: "/our-connectivity-approach" },
       { name: "Careers", href: "/careers" },
       { name: "Contact Us", href: "/contact-us" },
     ],
@@ -164,7 +164,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
       { name: "Privacy Notice", href: "/footer-privacy-notice" },
       { name: "Cookie Policy & Settings", href: "/cookie-policy-settings" },
       { name: "Complaints & ADR", href: "/complaints-adr" },
-      { name: "Accessibility & Inclusion", href: "/accessibility-statement" },
+      { name: "Accessibility & Inclusion", href: "/accessibility-inclusion" },
     ],
   },
 ];
