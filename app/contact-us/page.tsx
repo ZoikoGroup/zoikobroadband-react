@@ -1,6 +1,5 @@
-import React from 'react'
-import ContactUsHero from './sections/ContactUsHero'
-import ContactForm from './sections/ContactForm'
+import React from "react";
+import { ContactUsHero, ContactUsSections } from "./components";
 export const metadata = {
   title: "Contact Zoiko Broadband | We’re Here to Help",
   description:
@@ -9,8 +8,8 @@ export const metadata = {
 export default function page() {
   return (
     <>
-    <ContactUsHero/>
-    <ContactForm/>
+      <ContactUsHero />
+      <ContactUsSections />
     </>
-  )
+  );
 }
