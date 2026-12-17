@@ -137,6 +137,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     icon: BookOpen,
     links: [
       { name: "Fibre Explained", href: "/fibre-explained" },
+      { name: "Broadband Speed Guide", href: "/broadband-speed-guide" },
       { name: "Broadband Speed Guide", href: "/wired-a-wireless-speed" },
       { name: "Switching Guides", href: "/blogs" },
       { name: "Online Safety", href: "/online-safety" },
