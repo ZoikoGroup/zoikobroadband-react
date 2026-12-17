@@ -139,8 +139,8 @@ export const FOOTER_SECTIONS: FooterSection[] = [
       { name: "Fibre Explained", href: "/blogs" },
       { name: "Broadband Speed Guide", href: "/wired-a-wireless-speed" },
       { name: "Switching Guides", href: "/blogs" },
-      { name: "Online Safety", href: "/security-online-safety" },
-      { name: "Customer FAQs", href: "/help-centre-faqs" },
+      { name: "Online Safety", href: "/online-safety" },
+      { name: "Customer FAQs", href: "/customer-faqs" },
     ],
   },
   {
